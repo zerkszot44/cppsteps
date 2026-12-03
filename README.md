@@ -18,16 +18,18 @@ A free, friendly guide to C++ for people who have never coded before. Short line
 
 A static site with no frameworks. Lessons are plain text files in `content/`; `build.js` (plain Node.js, no packages) turns them into the finished site in `docs/`, which GitHub Pages serves.
 
-## Build and view
+## Editing the guide yourself (optional)
+
+You don't need any of this to **read** the guide: just go to https://zerkszot44.github.io/cppsteps/.
+
+This part is only for changing the lessons. After editing files in `content/`, rebuild and preview on your own computer:
 
 ```
 node build.js
 python -m http.server 8765 --directory docs
 ```
 
-Then open http://localhost:8765. (You can also just double-click `docs/index.html`.)
-
-To publish, GitHub Pages serves the `docs/` folder (Settings → Pages → Branch: main, folder: /docs). Any static host works.
+Then open http://localhost:8765 (a preview that only you can see). When it looks right, commit and push. GitHub Pages republishes the `docs/` folder online in about a minute.
 
 ## Folder layout
 
