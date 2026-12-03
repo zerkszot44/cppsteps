@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.5 — Giving variables a value | CppSteps</title>
+<meta name="description" content="Two ways to put a value in Initialize : give a value when you make the box. Assign : put a new value in later. int score = 0 ; // initialize: score st…">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f6e78'/><text x='16' y='22' font-size='14' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'>C++</text></svg>">
+<script>try{var t=JSON.parse(localStorage.getItem("cs-theme"));if(t)document.documentElement.setAttribute("data-theme",t);var s=JSON.parse(localStorage.getItem("cs-scale"));if(s)document.documentElement.style.setProperty("--scale",s)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-lesson-title="1.5 — Giving variables a value" data-lesson-url="lessons/giving-variables-a-value.html">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Open lesson menu">&#9776;</button>
+    <a class="brand" href="../index.html"><span class="brand-mark">C++</span><span>CppSteps<small>C++ made easy for beginners</small></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Lessons</a>
+      <a href="../site-index.html">Site index</a>
+      <a href="../lessons/cheat-sheet.html">Cheat sheet</a>
+      <a href="../glossary.html">Glossary</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Search lessons  ( / )" autocomplete="off" aria-label="Search lessons"><div id="search-results" class="search-results" role="listbox"></div></div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">&#9728;</button>
+    </div>
+  </div>
+</header>
+<div class="reading-progress"></div>
+<div class="page"><div class="lesson-layout">
+<aside class="sidebar" aria-label="Chapter lessons">
+  <h4>Chapter 1</h4><p class="chapter-name">C++ basics</p>
+  <ol><li><a href="statements-and-the-main-function.html"><span class="num">1.1</span><span>Statements and the main function</span><span class="done-dot" data-status-for="statements-and-the-main-function"></span></a></li><li><a href="printing-with-std-cout.html"><span class="num">1.2</span><span>Printing with std::cout</span><span class="done-dot" data-status-for="printing-with-std-cout"></span></a></li><li><a href="comments.html"><span class="num">1.3</span><span>Comments</span><span class="done-dot" data-status-for="comments"></span></a></li><li><a href="variables-a-labeled-box.html"><span class="num">1.4</span><span>Variables: a labeled box</span><span class="done-dot" data-status-for="variables-a-labeled-box"></span></a></li><li><a href="giving-variables-a-value.html" class="current" aria-current="page"><span class="num">1.5</span><span>Giving variables a value</span><span class="done-dot" data-status-for="giving-variables-a-value"></span></a></li><li><a href="reading-input-with-std-cin.html"><span class="num">1.6</span><span>Reading input with std::cin</span><span class="done-dot" data-status-for="reading-input-with-std-cin"></span></a></li><li><a href="uninitialized-variables.html"><span class="num">1.7</span><span>Uninitialized variables</span><span class="done-dot" data-status-for="uninitialized-variables"></span></a></li><li><a href="naming-things.html"><span class="num">1.8</span><span>Naming things</span><span class="done-dot" data-status-for="naming-things"></span></a></li><li><a href="simple-math.html"><span class="num">1.9</span><span>Simple math</span><span class="done-dot" data-status-for="simple-math"></span></a></li><li><a href="chapter-1-summary-and-quiz.html"><span class="num">1.x</span><span>Chapter 1 summary and quiz</span><span class="done-dot" data-status-for="chapter-1-summary-and-quiz"></span></a></li></ol>
+  <div class="other-chapters"><h4>All chapters</h4><a href="how-this-guide-works.html">0. Getting started</a><a href="statements-and-the-main-function.html">1. C++ basics</a><a href="what-is-a-type.html">2. Types of data</a><a href="math-operators.html">3. Operators</a><a href="if-make-a-choice.html">4. Making choices</a><a href="while-loops.html">5. Repeating things (loops)</a><a href="what-is-a-function.html">6. Functions</a><a href="two-kinds-of-errors.html">7. Fixing bugs (how not to get stuck)</a><a href="vector-a-list-that-grows.html">8. Holding lots of data</a><a href="memory-and-addresses.html">9. References and pointers</a><a href="enum-class-a-set-of-named-options.html">10. Grouping data: enums, structs and classes</a><a href="templates-code-for-any-type.html">11. Going further</a><a href="operator-overloading.html">12. Power tools and projects</a><a href="iostream-printing-and-reading.html">R. Quick reference</a></div>
+</aside>
+<main id="main" class="article">
+  <div class="breadcrumbs"><a href="../index.html">Lessons</a> › <a href="../index.html#ch-1">Chapter 1: C++ basics</a></div>
+  <h1><span class="lesson-num">1.5</span> — Giving variables a value</h1>
+  <div class="meta"><span>📘 Chapter 1</span><span>⏱ about 1 min read</span><span>✍️ Beginner friendly</span></div>
+  <div class="reader-tools"><button class="js-bigger" type="button">A+ Bigger text</button><button class="js-smaller" type="button">A- Smaller text</button><button class="js-calm" type="button" aria-pressed="false">Calm reading: off</button><span class="hint">Read one box at a time. No rush.</span></div>
+  <div class="prose">
+<section class="box"><h2 id="two-ways-to-put-a-value-in">Two ways to put a value in<a class="anchor" href="#two-ways-to-put-a-value-in" aria-label="Link to this section">#</a></h2><ol><li><strong class="term">Initialize</strong>: give a value when you make the box.</li><li><strong class="term">Assign</strong>: put a new value in later.</li></ol><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-type">int</span> score = <span class="tok-number">0</span>;   <span class="tok-comment">// initialize: score starts at 0</span></span><span class="ln">score = <span class="tok-number">50</span>;      <span class="tok-comment">// assign: now score is 50</span></span></code></pre></div><p>When you assign, the old value is thrown away.</p></section>
+<section class="box"><h2 id="brace-initialization">Brace initialization<a class="anchor" href="#brace-initialization" aria-label="Link to this section">#</a></h2><p>Modern C++ has another way to initialize, using <code>{ }</code>:</p><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-type">int</span> lives { <span class="tok-number">3</span> };</span><span class="ln"><span class="tok-type">double</span> speed { <span class="tok-number">2.5</span> };</span></code></pre></div><p>This does the same as <code>=</code>, but it is safer. It stops you from losing data by accident:</p><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-type">int</span> a = <span class="tok-number">4.9</span>;   <span class="tok-comment">// compiles, but a is 4 — the .9 is silently lost!</span></span><span class="ln"><span class="tok-type">int</span> b { <span class="tok-number">4.9</span> }; <span class="tok-comment">// error: the compiler stops you</span></span></code></pre></div><div class="note best"><div class="note-title"><span aria-hidden="true">✅</span>Good habit</div><div class="note-body"><p>Prefer <code>{ }</code> to initialize variables. It catches mistakes for you.</p></div></div></section>
+<section class="box"><h2 id="empty-braces">Empty braces<a class="anchor" href="#empty-braces" aria-label="Link to this section">#</a></h2><p><code>{ }</code> with nothing inside gives a sensible starting value. For numbers, that is <code>0</code>.</p><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-type">int</span> count {};   <span class="tok-comment">// count is 0</span></span></code></pre></div></section>
+<section class="box"><h2 id="means-put-into-not-equals">= means "put into", not "equals"<a class="anchor" href="#means-put-into-not-equals" aria-label="Link to this section">#</a></h2><p>In math, <code>=</code> means two things are equal. In C++, <code>=</code> means <strong class="term">put the value on the right into the box on the left</strong>.</p><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-type">int</span> x { <span class="tok-number">5</span> };</span><span class="ln">x = x + <span class="tok-number">1</span>;   <span class="tok-comment">// take x (5), add 1, put 6 back into x</span></span></code></pre></div><p>This looks odd in math, but it makes total sense in C++.</p></section>
+  </div>
+  <div class="complete-bar"><span>Finished reading? Tick it off. Your progress is saved in this browser.</span><button class="complete-btn" type="button" data-slug="giving-variables-a-value">Mark this lesson as done</button></div>
+  <nav class="prevnext" aria-label="Lesson navigation"><a class="pn prev" href="variables-a-labeled-box.html"><small>← Previous</small><b>1.4 — Variables: a labeled box</b></a><a class="pn index" href="../index.html"><small>⌂</small><b>All lessons</b></a><a class="pn next" href="reading-input-with-std-cin.html"><small>Next →</small><b>1.6 — Reading input with std::cin</b></a></nav>
+  <p class="kbd-hint">Tip: press <kbd>←</kbd> / <kbd>→</kbd> to move between lessons, <kbd>/</kbd> to search.</p>
+</main>
+<nav class="toc" aria-label="On this page"><h4>On this page</h4><ol><li><a href="#two-ways-to-put-a-value-in">Two ways to put a value in</a></li><li><a href="#brace-initialization">Brace initialization</a></li><li><a href="#empty-braces">Empty braces</a></li><li><a href="#means-put-into-not-equals">= means "put into", not "equals"</a></li></ol></nav>
+</div></div>
+<footer class="site-footer"><div class="footer-inner"><span>CppSteps — C++ made easy for beginners. Read one box at a time. No rush.</span><span>98 lessons · <a href="../site-index.html">All lessons</a> · <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></span></div></footer>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.3 — Passing by reference | CppSteps</title>
+<meta name="description" content="Letting a function change things Remember: functions normally get a copy ( 6.3 — Inputs: parameters ). With a reference parameter, they get the real v…">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f6e78'/><text x='16' y='22' font-size='14' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'>C++</text></svg>">
+<script>try{var t=JSON.parse(localStorage.getItem("cs-theme"));if(t)document.documentElement.setAttribute("data-theme",t);var s=JSON.parse(localStorage.getItem("cs-scale"));if(s)document.documentElement.style.setProperty("--scale",s)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-lesson-title="9.3 — Passing by reference" data-lesson-url="lessons/passing-by-reference.html">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Open lesson menu">&#9776;</button>
+    <a class="brand" href="../index.html"><span class="brand-mark">C++</span><span>CppSteps<small>C++ made easy for beginners</small></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Lessons</a>
+      <a href="../site-index.html">Site index</a>
+      <a href="../lessons/cheat-sheet.html">Cheat sheet</a>
+      <a href="../glossary.html">Glossary</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Search lessons  ( / )" autocomplete="off" aria-label="Search lessons"><div id="search-results" class="search-results" role="listbox"></div></div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">&#9728;</button>
+    </div>
+  </div>
+</header>
+<div class="reading-progress"></div>
+<div class="page"><div class="lesson-layout">
+<aside class="sidebar" aria-label="Chapter lessons">
+  <h4>Chapter 9</h4><p class="chapter-name">References and pointers</p>
+  <ol><li><a href="memory-and-addresses.html"><span class="num">9.1</span><span>Memory and addresses</span><span class="done-dot" data-status-for="memory-and-addresses"></span></a></li><li><a href="references-another-name-for-the-same-box.html"><span class="num">9.2</span><span>References: another name for the same box</span><span class="done-dot" data-status-for="references-another-name-for-the-same-box"></span></a></li><li><a href="passing-by-reference.html" class="current" aria-current="page"><span class="num">9.3</span><span>Passing by reference</span><span class="done-dot" data-status-for="passing-by-reference"></span></a></li><li><a href="pointers-a-note-with-an-address.html"><span class="num">9.4</span><span>Pointers: a note with an address</span><span class="done-dot" data-status-for="pointers-a-note-with-an-address"></span></a></li><li><a href="nullptr-pointing-at-nothing.html"><span class="num">9.5</span><span>nullptr: pointing at nothing</span><span class="done-dot" data-status-for="nullptr-pointing-at-nothing"></span></a></li><li><a href="dynamic-memory-and-smart-pointers.html"><span class="num">9.6</span><span>Dynamic memory and smart pointers</span><span class="done-dot" data-status-for="dynamic-memory-and-smart-pointers"></span></a></li><li><a href="chapter-9-summary-and-quiz.html"><span class="num">9.x</span><span>Chapter 9 summary and quiz</span><span class="done-dot" data-status-for="chapter-9-summary-and-quiz"></span></a></li></ol>
+  <div class="other-chapters"><h4>All chapters</h4><a href="how-this-guide-works.html">0. Getting started</a><a href="statements-and-the-main-function.html">1. C++ basics</a><a href="what-is-a-type.html">2. Types of data</a><a href="math-operators.html">3. Operators</a><a href="if-make-a-choice.html">4. Making choices</a><a href="while-loops.html">5. Repeating things (loops)</a><a href="what-is-a-function.html">6. Functions</a><a href="two-kinds-of-errors.html">7. Fixing bugs (how not to get stuck)</a><a href="vector-a-list-that-grows.html">8. Holding lots of data</a><a href="memory-and-addresses.html">9. References and pointers</a><a href="enum-class-a-set-of-named-options.html">10. Grouping data: enums, structs and classes</a><a href="templates-code-for-any-type.html">11. Going further</a><a href="operator-overloading.html">12. Power tools and projects</a><a href="iostream-printing-and-reading.html">R. Quick reference</a></div>
+</aside>
+<main id="main" class="article">
+  <div class="breadcrumbs"><a href="../index.html">Lessons</a> › <a href="../index.html#ch-9">Chapter 9: References and pointers</a></div>
+  <h1><span class="lesson-num">9.3</span> — Passing by reference</h1>
+  <div class="meta"><span>📘 Chapter 9</span><span>⏱ about 1 min read</span><span>✍️ Beginner friendly</span></div>
+  <div class="reader-tools"><button class="js-bigger" type="button">A+ Bigger text</button><button class="js-smaller" type="button">A- Smaller text</button><button class="js-calm" type="button" aria-pressed="false">Calm reading: off</button><span class="hint">Read one box at a time. No rush.</span></div>
+  <div class="prose">
+<section class="box"><h2 id="letting-a-function-change-things">Letting a function change things<a class="anchor" href="#letting-a-function-change-things" aria-label="Link to this section">#</a></h2><p>Remember: functions normally get a <strong class="term">copy</strong> (<a href="inputs-parameters.html">6.3 — Inputs: parameters</a>). With a reference parameter, they get the <strong class="term">real</strong> variable.</p><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><a class="run-btn" href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoiYysrIiwic291cmNlIjoiI2luY2x1ZGUgPGlvc3RyZWFtPlxuXG52b2lkIGFkZEJvbnVzKGludCYgcG9pbnRzKVxue1xuICAgIHBvaW50cyArPSA1MDtcbn1cblxuaW50IG1haW4oKVxue1xuICAgIGludCBzY29yZSB7IDEwMCB9O1xuICAgIGFkZEJvbnVzKHNjb3JlKTtcbiAgICBzdGQ6OmNvdXQgPDwgc2NvcmU7ICAgLy8gMTUwXG4gICAgcmV0dXJuIDA7XG59XG4iLCJjb21waWxlcnMiOltdLCJleGVjdXRvcnMiOlt7ImNvbXBpbGVyIjp7ImlkIjoiZzE0MiIsImxpYnMiOltdLCJvcHRpb25zIjoiLXN0ZD1jKysyMCAtV2FsbCJ9fV19XX0%3D" target="_blank" rel="noopener" title="Open this program in Compiler Explorer and run it">▶ Run</a><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-type">void</span> <span class="tok-func">addBonus</span>(<span class="tok-type">int</span>&amp; points)</span><span class="ln">{</span><span class="ln">    points += <span class="tok-number">50</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="tok-type">int</span> <span class="tok-func">main</span>()</span><span class="ln">{</span><span class="ln">    <span class="tok-type">int</span> score { <span class="tok-number">100</span> };</span><span class="ln">    <span class="tok-func">addBonus</span>(score);</span><span class="ln">    <span class="tok-type">std</span>::cout &lt;&lt; score;   <span class="tok-comment">// 150</span></span><span class="ln">    <span class="tok-keyword">return</span> <span class="tok-number">0</span>;</span><span class="ln">}</span></code></pre></div></section>
+<section class="box"><h2 id="swapping-two-values">Swapping two values<a class="anchor" href="#swapping-two-values" aria-label="Link to this section">#</a></h2><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-type">void</span> <span class="tok-func">swapValues</span>(<span class="tok-type">int</span>&amp; a, <span class="tok-type">int</span>&amp; b)</span><span class="ln">{</span><span class="ln">    <span class="tok-type">int</span> temp { a };</span><span class="ln">    a = b;</span><span class="ln">    b = temp;</span><span class="ln">}</span></code></pre></div><p>(C++ has this built in as <code>std::swap</code>.)</p></section>
+<section class="box"><h2 id="fast-and-safe-const-reference">Fast and safe: const reference<a class="anchor" href="#fast-and-safe-const-reference" aria-label="Link to this section">#</a></h2><p>Copying a big string or vector takes time. A <code>const&amp;</code> parameter avoids the copy, and still promises not to change it:</p><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-type">void</span> <span class="tok-func">printAll</span>(<span class="tok-keyword">const</span> <span class="tok-type">std</span>::<span class="tok-type">vector</span>&lt;<span class="tok-type">std</span>::<span class="tok-type">string</span>&gt;&amp; names)</span><span class="ln">{</span><span class="ln">    <span class="tok-keyword">for</span> (<span class="tok-keyword">const</span> <span class="tok-keyword">auto</span>&amp; n : names)</span><span class="ln">        <span class="tok-type">std</span>::cout &lt;&lt; n &lt;&lt; <span class="tok-string">'\n'</span>;</span><span class="ln">}</span></code></pre></div><div class="note best"><div class="note-title"><span aria-hidden="true">✅</span>Good habit</div><div class="note-body"><p>Pass small things (<code>int</code>, <code>double</code>, <code>char</code>, <code>bool</code>) by value. Pass big things (<code>std::string</code>, <code>std::vector</code>, your own structs) by <code>const&amp;</code>. Use plain <code>&amp;</code> only when the function needs to change the original.</p></div></div></section>
+  </div>
+  <div class="complete-bar"><span>Finished reading? Tick it off. Your progress is saved in this browser.</span><button class="complete-btn" type="button" data-slug="passing-by-reference">Mark this lesson as done</button></div>
+  <nav class="prevnext" aria-label="Lesson navigation"><a class="pn prev" href="references-another-name-for-the-same-box.html"><small>← Previous</small><b>9.2 — References: another name for the same box</b></a><a class="pn index" href="../index.html"><small>⌂</small><b>All lessons</b></a><a class="pn next" href="pointers-a-note-with-an-address.html"><small>Next →</small><b>9.4 — Pointers: a note with an address</b></a></nav>
+  <p class="kbd-hint">Tip: press <kbd>←</kbd> / <kbd>→</kbd> to move between lessons, <kbd>/</kbd> to search.</p>
+</main>
+<nav class="toc" aria-label="On this page"><h4>On this page</h4><ol><li><a href="#letting-a-function-change-things">Letting a function change things</a></li><li><a href="#swapping-two-values">Swapping two values</a></li><li><a href="#fast-and-safe-const-reference">Fast and safe: const reference</a></li></ol></nav>
+</div></div>
+<footer class="site-footer"><div class="footer-inner"><span>CppSteps — C++ made easy for beginners. Read one box at a time. No rush.</span><span>98 lessons · <a href="../site-index.html">All lessons</a> · <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></span></div></footer>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

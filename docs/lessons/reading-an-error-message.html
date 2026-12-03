@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7.2 — Reading an error message | CppSteps</title>
+<meta name="description" content="Don't panic Error messages look scary, but they follow a pattern: main.cpp:7:18: error: 'scroe' was not declared in this scope; did you mean 'score'? …">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f6e78'/><text x='16' y='22' font-size='14' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'>C++</text></svg>">
+<script>try{var t=JSON.parse(localStorage.getItem("cs-theme"));if(t)document.documentElement.setAttribute("data-theme",t);var s=JSON.parse(localStorage.getItem("cs-scale"));if(s)document.documentElement.style.setProperty("--scale",s)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-lesson-title="7.2 — Reading an error message" data-lesson-url="lessons/reading-an-error-message.html">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Open lesson menu">&#9776;</button>
+    <a class="brand" href="../index.html"><span class="brand-mark">C++</span><span>CppSteps<small>C++ made easy for beginners</small></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Lessons</a>
+      <a href="../site-index.html">Site index</a>
+      <a href="../lessons/cheat-sheet.html">Cheat sheet</a>
+      <a href="../glossary.html">Glossary</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Search lessons  ( / )" autocomplete="off" aria-label="Search lessons"><div id="search-results" class="search-results" role="listbox"></div></div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">&#9728;</button>
+    </div>
+  </div>
+</header>
+<div class="reading-progress"></div>
+<div class="page"><div class="lesson-layout">
+<aside class="sidebar" aria-label="Chapter lessons">
+  <h4>Chapter 7</h4><p class="chapter-name">Fixing bugs (how not to get stuck)</p>
+  <ol><li><a href="two-kinds-of-errors.html"><span class="num">7.1</span><span>Two kinds of errors</span><span class="done-dot" data-status-for="two-kinds-of-errors"></span></a></li><li><a href="reading-an-error-message.html" class="current" aria-current="page"><span class="num">7.2</span><span>Reading an error message</span><span class="done-dot" data-status-for="reading-an-error-message"></span></a></li><li><a href="the-most-common-mistakes.html"><span class="num">7.3</span><span>The most common mistakes</span><span class="done-dot" data-status-for="the-most-common-mistakes"></span></a></li><li><a href="printing-to-find-bugs.html"><span class="num">7.4</span><span>Printing to find bugs</span><span class="done-dot" data-status-for="printing-to-find-bugs"></span></a></li><li><a href="using-a-debugger.html"><span class="num">7.5</span><span>Using a debugger</span><span class="done-dot" data-status-for="using-a-debugger"></span></a></li><li><a href="when-you-re-stuck-do-this.html"><span class="num">7.6</span><span>When you're stuck, do this</span><span class="done-dot" data-status-for="when-you-re-stuck-do-this"></span></a></li><li><a href="chapter-7-summary-and-quiz.html"><span class="num">7.x</span><span>Chapter 7 summary and quiz</span><span class="done-dot" data-status-for="chapter-7-summary-and-quiz"></span></a></li></ol>
+  <div class="other-chapters"><h4>All chapters</h4><a href="how-this-guide-works.html">0. Getting started</a><a href="statements-and-the-main-function.html">1. C++ basics</a><a href="what-is-a-type.html">2. Types of data</a><a href="math-operators.html">3. Operators</a><a href="if-make-a-choice.html">4. Making choices</a><a href="while-loops.html">5. Repeating things (loops)</a><a href="what-is-a-function.html">6. Functions</a><a href="two-kinds-of-errors.html">7. Fixing bugs (how not to get stuck)</a><a href="vector-a-list-that-grows.html">8. Holding lots of data</a><a href="memory-and-addresses.html">9. References and pointers</a><a href="enum-class-a-set-of-named-options.html">10. Grouping data: enums, structs and classes</a><a href="templates-code-for-any-type.html">11. Going further</a><a href="operator-overloading.html">12. Power tools and projects</a><a href="iostream-printing-and-reading.html">R. Quick reference</a></div>
+</aside>
+<main id="main" class="article">
+  <div class="breadcrumbs"><a href="../index.html">Lessons</a> › <a href="../index.html#ch-7">Chapter 7: Fixing bugs (how not to get stuck)</a></div>
+  <h1><span class="lesson-num">7.2</span> — Reading an error message</h1>
+  <div class="meta"><span>📘 Chapter 7</span><span>⏱ about 1 min read</span><span>✍️ Beginner friendly</span></div>
+  <div class="reader-tools"><button class="js-bigger" type="button">A+ Bigger text</button><button class="js-smaller" type="button">A- Smaller text</button><button class="js-calm" type="button" aria-pressed="false">Calm reading: off</button><span class="hint">Read one box at a time. No rush.</span></div>
+  <div class="prose">
+<section class="box"><h2 id="don-t-panic">Don't panic<a class="anchor" href="#don-t-panic" aria-label="Link to this section">#</a></h2><p>Error messages look scary, but they follow a pattern:</p><div class="code-block output"><div class="code-head"><span>Output</span></div><pre><code><span class="ln">main.cpp:7:18: error: 'scroe' was not declared in this scope; did you mean 'score'?</span></code></pre></div><ul class="lines"><li><code>main.cpp</code> = the file.</li><li><code>7</code> = the <strong class="term">line number</strong>.</li><li><code>18</code> = the column (how far along the line).</li><li><code>error:</code> = what went wrong.</li><li><code>did you mean 'score'?</code> = a helpful hint!</li></ul></section>
+<section class="box"><h2 id="three-steps">Three steps<a class="anchor" href="#three-steps" aria-label="Link to this section">#</a></h2><ol><li>Look at the <strong class="term">first</strong> error only.</li><li>Go to that line. Also look at the line above it.</li><li>Read the message slowly, one word at a time.</li></ol></section>
+<section class="box"><h2 id="common-messages-in-plain-words">Common messages in plain words<a class="anchor" href="#common-messages-in-plain-words" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>Message says</th><th>It usually means</th></tr></thead><tbody><tr><td><code>expected ';'</code></td><td>You forgot a semicolon (often on the line above).</td></tr><tr><td><code>was not declared</code></td><td>Typo in a name, or missing <code>#include</code>, or used before it was made.</td></tr><tr><td><code>expected '}'</code></td><td>A <code>{</code> has no matching <code>}</code>. Count your braces.</td></tr><tr><td><code>no match for 'operator&lt;&lt;'</code></td><td>You tried to print something C++ doesn't know how to print.</td></tr><tr><td><code>cannot convert</code></td><td>You gave the wrong type, like text where a number was needed.</td></tr><tr><td><code>undefined reference</code></td><td>A function was declared but never written (or its file wasn't compiled).</td></tr></tbody></table></div></section>
+<section class="box"><h2 id="warnings">Warnings<a class="anchor" href="#warnings" aria-label="Link to this section">#</a></h2><p>A <strong class="term">warning</strong> is not an error. The program still builds. But warnings often point at real bugs.</p><div class="note best"><div class="note-title"><span aria-hidden="true">✅</span>Good habit</div><div class="note-body"><p>Turn on all warnings (<code>-Wall -Wextra</code> for g++/clang, <code>/W4</code> for Visual Studio) and fix every one of them.</p></div></div></section>
+  </div>
+  <div class="complete-bar"><span>Finished reading? Tick it off. Your progress is saved in this browser.</span><button class="complete-btn" type="button" data-slug="reading-an-error-message">Mark this lesson as done</button></div>
+  <nav class="prevnext" aria-label="Lesson navigation"><a class="pn prev" href="two-kinds-of-errors.html"><small>← Previous</small><b>7.1 — Two kinds of errors</b></a><a class="pn index" href="../index.html"><small>⌂</small><b>All lessons</b></a><a class="pn next" href="the-most-common-mistakes.html"><small>Next →</small><b>7.3 — The most common mistakes</b></a></nav>
+  <p class="kbd-hint">Tip: press <kbd>←</kbd> / <kbd>→</kbd> to move between lessons, <kbd>/</kbd> to search.</p>
+</main>
+<nav class="toc" aria-label="On this page"><h4>On this page</h4><ol><li><a href="#don-t-panic">Don't panic</a></li><li><a href="#three-steps">Three steps</a></li><li><a href="#common-messages-in-plain-words">Common messages in plain words</a></li><li><a href="#warnings">Warnings</a></li></ol></nav>
+</div></div>
+<footer class="site-footer"><div class="footer-inner"><span>CppSteps — C++ made easy for beginners. Read one box at a time. No rush.</span><span>98 lessons · <a href="../site-index.html">All lessons</a> · <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></span></div></footer>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

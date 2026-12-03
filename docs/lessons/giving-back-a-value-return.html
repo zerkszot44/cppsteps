@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.2 — Giving back a value (return) | CppSteps</title>
+<meta name="description" content="Functions that answer A function can work something out and return the answer. int getFavouriteNumber () { return 7 ; } int main () { int n { getFavou…">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f6e78'/><text x='16' y='22' font-size='14' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'>C++</text></svg>">
+<script>try{var t=JSON.parse(localStorage.getItem("cs-theme"));if(t)document.documentElement.setAttribute("data-theme",t);var s=JSON.parse(localStorage.getItem("cs-scale"));if(s)document.documentElement.style.setProperty("--scale",s)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-lesson-title="6.2 — Giving back a value (return)" data-lesson-url="lessons/giving-back-a-value-return.html">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Open lesson menu">&#9776;</button>
+    <a class="brand" href="../index.html"><span class="brand-mark">C++</span><span>CppSteps<small>C++ made easy for beginners</small></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Lessons</a>
+      <a href="../site-index.html">Site index</a>
+      <a href="../lessons/cheat-sheet.html">Cheat sheet</a>
+      <a href="../glossary.html">Glossary</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Search lessons  ( / )" autocomplete="off" aria-label="Search lessons"><div id="search-results" class="search-results" role="listbox"></div></div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">&#9728;</button>
+    </div>
+  </div>
+</header>
+<div class="reading-progress"></div>
+<div class="page"><div class="lesson-layout">
+<aside class="sidebar" aria-label="Chapter lessons">
+  <h4>Chapter 6</h4><p class="chapter-name">Functions</p>
+  <ol><li><a href="what-is-a-function.html"><span class="num">6.1</span><span>What is a function?</span><span class="done-dot" data-status-for="what-is-a-function"></span></a></li><li><a href="giving-back-a-value-return.html" class="current" aria-current="page"><span class="num">6.2</span><span>Giving back a value (return)</span><span class="done-dot" data-status-for="giving-back-a-value-return"></span></a></li><li><a href="inputs-parameters.html"><span class="num">6.3</span><span>Inputs: parameters</span><span class="done-dot" data-status-for="inputs-parameters"></span></a></li><li><a href="where-variables-live-scope.html"><span class="num">6.4</span><span>Where variables live (scope)</span><span class="done-dot" data-status-for="where-variables-live-scope"></span></a></li><li><a href="declare-before-you-use.html"><span class="num">6.5</span><span>Declare before you use</span><span class="done-dot" data-status-for="declare-before-you-use"></span></a></li><li><a href="same-name-different-inputs-overloading.html"><span class="num">6.6</span><span>Same name, different inputs (overloading)</span><span class="done-dot" data-status-for="same-name-different-inputs-overloading"></span></a></li><li><a href="splitting-code-into-files.html"><span class="num">6.7</span><span>Splitting code into files</span><span class="done-dot" data-status-for="splitting-code-into-files"></span></a></li><li><a href="chapter-6-summary-and-quiz.html"><span class="num">6.x</span><span>Chapter 6 summary and quiz</span><span class="done-dot" data-status-for="chapter-6-summary-and-quiz"></span></a></li></ol>
+  <div class="other-chapters"><h4>All chapters</h4><a href="how-this-guide-works.html">0. Getting started</a><a href="statements-and-the-main-function.html">1. C++ basics</a><a href="what-is-a-type.html">2. Types of data</a><a href="math-operators.html">3. Operators</a><a href="if-make-a-choice.html">4. Making choices</a><a href="while-loops.html">5. Repeating things (loops)</a><a href="what-is-a-function.html">6. Functions</a><a href="two-kinds-of-errors.html">7. Fixing bugs (how not to get stuck)</a><a href="vector-a-list-that-grows.html">8. Holding lots of data</a><a href="memory-and-addresses.html">9. References and pointers</a><a href="enum-class-a-set-of-named-options.html">10. Grouping data: enums, structs and classes</a><a href="templates-code-for-any-type.html">11. Going further</a><a href="operator-overloading.html">12. Power tools and projects</a><a href="iostream-printing-and-reading.html">R. Quick reference</a></div>
+</aside>
+<main id="main" class="article">
+  <div class="breadcrumbs"><a href="../index.html">Lessons</a> › <a href="../index.html#ch-6">Chapter 6: Functions</a></div>
+  <h1><span class="lesson-num">6.2</span> — Giving back a value (return)</h1>
+  <div class="meta"><span>📘 Chapter 6</span><span>⏱ about 1 min read</span><span>✍️ Beginner friendly</span></div>
+  <div class="reader-tools"><button class="js-bigger" type="button">A+ Bigger text</button><button class="js-smaller" type="button">A- Smaller text</button><button class="js-calm" type="button" aria-pressed="false">Calm reading: off</button><span class="hint">Read one box at a time. No rush.</span></div>
+  <div class="prose">
+<section class="box"><h2 id="functions-that-answer">Functions that answer<a class="anchor" href="#functions-that-answer" aria-label="Link to this section">#</a></h2><p>A function can work something out and <strong class="term">return</strong> the answer.</p><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><a class="run-btn" href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoiYysrIiwic291cmNlIjoiI2luY2x1ZGUgPGlvc3RyZWFtPlxuXG5pbnQgZ2V0RmF2b3VyaXRlTnVtYmVyKClcbntcbiAgICByZXR1cm4gNztcbn1cblxuaW50IG1haW4oKVxue1xuICAgIGludCBuIHsgZ2V0RmF2b3VyaXRlTnVtYmVyKCkgfTtcbiAgICBzdGQ6OmNvdXQgPDwgbiA8PCAnXFxuJzsgICAvLyA3XG4gICAgcmV0dXJuIDA7XG59XG4iLCJjb21waWxlcnMiOltdLCJleGVjdXRvcnMiOlt7ImNvbXBpbGVyIjp7ImlkIjoiZzE0MiIsImxpYnMiOltdLCJvcHRpb25zIjoiLXN0ZD1jKysyMCAtV2FsbCJ9fV19XX0%3D" target="_blank" rel="noopener" title="Open this program in Compiler Explorer and run it">▶ Run</a><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-type">int</span> <span class="tok-func">getFavouriteNumber</span>()</span><span class="ln">{</span><span class="ln">    <span class="tok-keyword">return</span> <span class="tok-number">7</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="tok-type">int</span> <span class="tok-func">main</span>()</span><span class="ln">{</span><span class="ln">    <span class="tok-type">int</span> n { <span class="tok-func">getFavouriteNumber</span>() };</span><span class="ln">    <span class="tok-type">std</span>::cout &lt;&lt; n &lt;&lt; <span class="tok-string">'\n'</span>;   <span class="tok-comment">// 7</span></span><span class="ln">    <span class="tok-keyword">return</span> <span class="tok-number">0</span>;</span><span class="ln">}</span></code></pre></div><ul><li>The type before the name (<code>int</code>) is the <strong class="term">return type</strong>: what kind of value comes back.</li><li><code>return 7;</code> sends the value back and ends the function.</li></ul></section>
+<section class="box"><h2 id="void-means-nothing-back">void means nothing back<a class="anchor" href="#void-means-nothing-back" aria-label="Link to this section">#</a></h2><p>If a function does not return anything, its return type is <code>void</code>.</p><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-type">void</span> <span class="tok-func">printLine</span>()</span><span class="ln">{</span><span class="ln">    <span class="tok-type">std</span>::cout &lt;&lt; <span class="tok-string">"----------\n"</span>;</span><span class="ln">}</span></code></pre></div></section>
+<section class="box"><h2 id="using-the-answer">Using the answer<a class="anchor" href="#using-the-answer" aria-label="Link to this section">#</a></h2><p>The returned value can be used anywhere a value fits:</p><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-type">std</span>::cout &lt;&lt; <span class="tok-func">getFavouriteNumber</span>() * <span class="tok-number">2</span>;   <span class="tok-comment">// 14</span></span></code></pre></div><div class="note warn"><div class="note-title"><span aria-hidden="true">⚠️</span>Watch out</div><div class="note-body"><p>A function that says it returns <code>int</code> <strong class="term">must</strong> return a value. Forgetting <code>return</code> is undefined behavior. Your compiler will usually warn you.</p></div></div></section>
+<section class="box"><h2 id="why-main-returns-0">Why main returns 0<a class="anchor" href="#why-main-returns-0" aria-label="Link to this section">#</a></h2><p><code>main</code> returns an <code>int</code> to the operating system. <code>0</code> means "all good". Any other number usually means "something went wrong".</p></section>
+  </div>
+  <div class="complete-bar"><span>Finished reading? Tick it off. Your progress is saved in this browser.</span><button class="complete-btn" type="button" data-slug="giving-back-a-value-return">Mark this lesson as done</button></div>
+  <nav class="prevnext" aria-label="Lesson navigation"><a class="pn prev" href="what-is-a-function.html"><small>← Previous</small><b>6.1 — What is a function?</b></a><a class="pn index" href="../index.html"><small>⌂</small><b>All lessons</b></a><a class="pn next" href="inputs-parameters.html"><small>Next →</small><b>6.3 — Inputs: parameters</b></a></nav>
+  <p class="kbd-hint">Tip: press <kbd>←</kbd> / <kbd>→</kbd> to move between lessons, <kbd>/</kbd> to search.</p>
+</main>
+<nav class="toc" aria-label="On this page"><h4>On this page</h4><ol><li><a href="#functions-that-answer">Functions that answer</a></li><li><a href="#void-means-nothing-back">void means nothing back</a></li><li><a href="#using-the-answer">Using the answer</a></li><li><a href="#why-main-returns-0">Why main returns 0</a></li></ol></nav>
+</div></div>
+<footer class="site-footer"><div class="footer-inner"><span>CppSteps — C++ made easy for beginners. Read one box at a time. No rush.</span><span>98 lessons · <a href="../site-index.html">All lessons</a> · <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></span></div></footer>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

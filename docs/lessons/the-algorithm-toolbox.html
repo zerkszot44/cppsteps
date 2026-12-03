@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11.2 — The algorithm toolbox | CppSteps</title>
+<meta name="description" content="Don't write it yourself The &lt;algorithm&gt; library has dozens of ready-made tools for lists. They're tested, fast, and save you writing loops. #include &lt;…">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f6e78'/><text x='16' y='22' font-size='14' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'>C++</text></svg>">
+<script>try{var t=JSON.parse(localStorage.getItem("cs-theme"));if(t)document.documentElement.setAttribute("data-theme",t);var s=JSON.parse(localStorage.getItem("cs-scale"));if(s)document.documentElement.style.setProperty("--scale",s)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-lesson-title="11.2 — The algorithm toolbox" data-lesson-url="lessons/the-algorithm-toolbox.html">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Open lesson menu">&#9776;</button>
+    <a class="brand" href="../index.html"><span class="brand-mark">C++</span><span>CppSteps<small>C++ made easy for beginners</small></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Lessons</a>
+      <a href="../site-index.html">Site index</a>
+      <a href="../lessons/cheat-sheet.html">Cheat sheet</a>
+      <a href="../glossary.html">Glossary</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Search lessons  ( / )" autocomplete="off" aria-label="Search lessons"><div id="search-results" class="search-results" role="listbox"></div></div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">&#9728;</button>
+    </div>
+  </div>
+</header>
+<div class="reading-progress"></div>
+<div class="page"><div class="lesson-layout">
+<aside class="sidebar" aria-label="Chapter lessons">
+  <h4>Chapter 11</h4><p class="chapter-name">Going further</p>
+  <ol><li><a href="templates-code-for-any-type.html"><span class="num">11.1</span><span>Templates: code for any type</span><span class="done-dot" data-status-for="templates-code-for-any-type"></span></a></li><li><a href="the-algorithm-toolbox.html" class="current" aria-current="page"><span class="num">11.2</span><span>The algorithm toolbox</span><span class="done-dot" data-status-for="the-algorithm-toolbox"></span></a></li><li><a href="inheritance-building-on-a-class.html"><span class="num">11.3</span><span>Inheritance: building on a class</span><span class="done-dot" data-status-for="inheritance-building-on-a-class"></span></a></li><li><a href="exceptions-handling-errors.html"><span class="num">11.4</span><span>Exceptions: handling errors</span><span class="done-dot" data-status-for="exceptions-handling-errors"></span></a></li><li><a href="reading-and-writing-files.html"><span class="num">11.5</span><span>Reading and writing files</span><span class="done-dot" data-status-for="reading-and-writing-files"></span></a></li><li><a href="chapter-11-summary-and-where-to-go-next.html"><span class="num">11.x</span><span>Chapter 11 summary and where to go next</span><span class="done-dot" data-status-for="chapter-11-summary-and-where-to-go-next"></span></a></li></ol>
+  <div class="other-chapters"><h4>All chapters</h4><a href="how-this-guide-works.html">0. Getting started</a><a href="statements-and-the-main-function.html">1. C++ basics</a><a href="what-is-a-type.html">2. Types of data</a><a href="math-operators.html">3. Operators</a><a href="if-make-a-choice.html">4. Making choices</a><a href="while-loops.html">5. Repeating things (loops)</a><a href="what-is-a-function.html">6. Functions</a><a href="two-kinds-of-errors.html">7. Fixing bugs (how not to get stuck)</a><a href="vector-a-list-that-grows.html">8. Holding lots of data</a><a href="memory-and-addresses.html">9. References and pointers</a><a href="enum-class-a-set-of-named-options.html">10. Grouping data: enums, structs and classes</a><a href="templates-code-for-any-type.html">11. Going further</a><a href="operator-overloading.html">12. Power tools and projects</a><a href="iostream-printing-and-reading.html">R. Quick reference</a></div>
+</aside>
+<main id="main" class="article">
+  <div class="breadcrumbs"><a href="../index.html">Lessons</a> › <a href="../index.html#ch-11">Chapter 11: Going further</a></div>
+  <h1><span class="lesson-num">11.2</span> — The algorithm toolbox</h1>
+  <div class="meta"><span>📘 Chapter 11</span><span>⏱ about 2 min read</span><span>✍️ Beginner friendly</span></div>
+  <div class="reader-tools"><button class="js-bigger" type="button">A+ Bigger text</button><button class="js-smaller" type="button">A- Smaller text</button><button class="js-calm" type="button" aria-pressed="false">Calm reading: off</button><span class="hint">Read one box at a time. No rush.</span></div>
+  <div class="prose">
+<section class="box"><h2 id="don-t-write-it-yourself">Don't write it yourself<a class="anchor" href="#don-t-write-it-yourself" aria-label="Link to this section">#</a></h2><p>The <code>&lt;algorithm&gt;</code> library has dozens of ready-made tools for lists. They're tested, fast, and save you writing loops.</p><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-pre">#include &lt;algorithm&gt;</span></span><span class="ln"><span class="tok-pre">#include &lt;vector&gt;</span></span><span class="ln"> </span><span class="ln"><span class="tok-type">std</span>::<span class="tok-type">vector</span>&lt;<span class="tok-type">int</span>&gt; v { <span class="tok-number">5</span>, <span class="tok-number">2</span>, <span class="tok-number">8</span>, <span class="tok-number">2</span>, <span class="tok-number">9</span> };</span></code></pre></div></section>
+<section class="box"><h2 id="the-most-useful-ones">The most useful ones<a class="anchor" href="#the-most-useful-ones" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>Code</th><th>What it does</th></tr></thead><tbody><tr><td><code>std::sort(v.begin(), v.end())</code></td><td>sort small → big</td></tr><tr><td><code>std::reverse(v.begin(), v.end())</code></td><td>flip the order</td></tr><tr><td><code>std::find(v.begin(), v.end(), 8)</code></td><td>find the first <code>8</code></td></tr><tr><td><code>std::count(v.begin(), v.end(), 2)</code></td><td>how many <code>2</code>s (here: 2)</td></tr><tr><td><code>std::max_element(v.begin(), v.end())</code></td><td>the biggest item</td></tr><tr><td><code>std::min(a, b)</code> / <code>std::max(a, b)</code></td><td>smaller / bigger of two</td></tr></tbody></table></div></section>
+<section class="box"><h2 id="using-find">Using find<a class="anchor" href="#using-find" aria-label="Link to this section">#</a></h2><p><code>find</code> gives back an <strong class="term">iterator</strong> — a position marker. If it equals <code>v.end()</code>, nothing was found:</p><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-keyword">auto</span> it { <span class="tok-type">std</span>::<span class="tok-func">find</span>(v.<span class="tok-func">begin</span>(), v.<span class="tok-func">end</span>(), <span class="tok-number">8</span>) };</span><span class="ln"><span class="tok-keyword">if</span> (it != v.<span class="tok-func">end</span>())</span><span class="ln">{</span><span class="ln">    <span class="tok-type">std</span>::cout &lt;&lt; <span class="tok-string">"Found 8!\n"</span>;</span><span class="ln">}</span></code></pre></div></section>
+<section class="box"><h2 id="lambdas-tiny-functions-on-the-spot">Lambdas: tiny functions on the spot<a class="anchor" href="#lambdas-tiny-functions-on-the-spot" aria-label="Link to this section">#</a></h2><p>Some tools take a small function to decide things. Write it right there with a <strong class="term">lambda</strong>:</p><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-comment">// sort big → small</span></span><span class="ln"><span class="tok-type">std</span>::<span class="tok-func">sort</span>(v.<span class="tok-func">begin</span>(), v.<span class="tok-func">end</span>(), [](<span class="tok-type">int</span> a, <span class="tok-type">int</span> b) { <span class="tok-keyword">return</span> a &gt; b; });</span><span class="ln"> </span><span class="ln"><span class="tok-comment">// count the even numbers</span></span><span class="ln"><span class="tok-keyword">auto</span> evens { <span class="tok-type">std</span>::<span class="tok-func">count_if</span>(v.<span class="tok-func">begin</span>(), v.<span class="tok-func">end</span>(), [](<span class="tok-type">int</span> x) { <span class="tok-keyword">return</span> x % <span class="tok-number">2</span> == <span class="tok-number">0</span>; }) };</span></code></pre></div><p><code>[](int x) { ... }</code> is a function with no name. The <code>[]</code> starts it.</p><div class="note adv"><div class="note-title"><span aria-hidden="true">🔭</span>Ranges (C++20)</div><div class="note-body"><p>Newer C++ lets you skip <code>begin()</code>/<code>end()</code>: <code>std::ranges::sort(v);</code> does the same as <code>std::sort(v.begin(), v.end());</code>.</p></div></div></section>
+  </div>
+  <div class="complete-bar"><span>Finished reading? Tick it off. Your progress is saved in this browser.</span><button class="complete-btn" type="button" data-slug="the-algorithm-toolbox">Mark this lesson as done</button></div>
+  <nav class="prevnext" aria-label="Lesson navigation"><a class="pn prev" href="templates-code-for-any-type.html"><small>← Previous</small><b>11.1 — Templates: code for any type</b></a><a class="pn index" href="../index.html"><small>⌂</small><b>All lessons</b></a><a class="pn next" href="inheritance-building-on-a-class.html"><small>Next →</small><b>11.3 — Inheritance: building on a class</b></a></nav>
+  <p class="kbd-hint">Tip: press <kbd>←</kbd> / <kbd>→</kbd> to move between lessons, <kbd>/</kbd> to search.</p>
+</main>
+<nav class="toc" aria-label="On this page"><h4>On this page</h4><ol><li><a href="#don-t-write-it-yourself">Don't write it yourself</a></li><li><a href="#the-most-useful-ones">The most useful ones</a></li><li><a href="#using-find">Using find</a></li><li><a href="#lambdas-tiny-functions-on-the-spot">Lambdas: tiny functions on the spot</a></li></ol></nav>
+</div></div>
+<footer class="site-footer"><div class="footer-inner"><span>CppSteps — C++ made easy for beginners. Read one box at a time. No rush.</span><span>98 lessons · <a href="../site-index.html">All lessons</a> · <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></span></div></footer>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

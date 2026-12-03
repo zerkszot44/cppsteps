@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0.2 — What is a program? | CppSteps</title>
+<meta name="description" content="A program is a list of steps A program is a list of steps that a computer follows. In order. One at a time. Think of a recipe: Get a bowl. Add flour. …">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f6e78'/><text x='16' y='22' font-size='14' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'>C++</text></svg>">
+<script>try{var t=JSON.parse(localStorage.getItem("cs-theme"));if(t)document.documentElement.setAttribute("data-theme",t);var s=JSON.parse(localStorage.getItem("cs-scale"));if(s)document.documentElement.style.setProperty("--scale",s)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-lesson-title="0.2 — What is a program?" data-lesson-url="lessons/what-is-a-program.html">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Open lesson menu">&#9776;</button>
+    <a class="brand" href="../index.html"><span class="brand-mark">C++</span><span>CppSteps<small>C++ made easy for beginners</small></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Lessons</a>
+      <a href="../site-index.html">Site index</a>
+      <a href="../lessons/cheat-sheet.html">Cheat sheet</a>
+      <a href="../glossary.html">Glossary</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Search lessons  ( / )" autocomplete="off" aria-label="Search lessons"><div id="search-results" class="search-results" role="listbox"></div></div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">&#9728;</button>
+    </div>
+  </div>
+</header>
+<div class="reading-progress"></div>
+<div class="page"><div class="lesson-layout">
+<aside class="sidebar" aria-label="Chapter lessons">
+  <h4>Chapter 0</h4><p class="chapter-name">Getting started</p>
+  <ol><li><a href="how-this-guide-works.html"><span class="num">0.1</span><span>How this guide works</span><span class="done-dot" data-status-for="how-this-guide-works"></span></a></li><li><a href="what-is-a-program.html" class="current" aria-current="page"><span class="num">0.2</span><span>What is a program?</span><span class="done-dot" data-status-for="what-is-a-program"></span></a></li><li><a href="what-is-cpp.html"><span class="num">0.3</span><span>What is C++?</span><span class="done-dot" data-status-for="what-is-cpp"></span></a></li><li><a href="compiling-turning-code-into-a-program.html"><span class="num">0.4</span><span>Compiling: turning code into a program</span><span class="done-dot" data-status-for="compiling-turning-code-into-a-program"></span></a></li><li><a href="setting-up-your-tools.html"><span class="num">0.5</span><span>Setting up your tools</span><span class="done-dot" data-status-for="setting-up-your-tools"></span></a></li><li><a href="your-first-program.html"><span class="num">0.6</span><span>Your first program</span><span class="done-dot" data-status-for="your-first-program"></span></a></li><li><a href="when-it-does-not-work.html"><span class="num">0.7</span><span>When it does not work</span><span class="done-dot" data-status-for="when-it-does-not-work"></span></a></li></ol>
+  <div class="other-chapters"><h4>All chapters</h4><a href="how-this-guide-works.html">0. Getting started</a><a href="statements-and-the-main-function.html">1. C++ basics</a><a href="what-is-a-type.html">2. Types of data</a><a href="math-operators.html">3. Operators</a><a href="if-make-a-choice.html">4. Making choices</a><a href="while-loops.html">5. Repeating things (loops)</a><a href="what-is-a-function.html">6. Functions</a><a href="two-kinds-of-errors.html">7. Fixing bugs (how not to get stuck)</a><a href="vector-a-list-that-grows.html">8. Holding lots of data</a><a href="memory-and-addresses.html">9. References and pointers</a><a href="enum-class-a-set-of-named-options.html">10. Grouping data: enums, structs and classes</a><a href="templates-code-for-any-type.html">11. Going further</a><a href="operator-overloading.html">12. Power tools and projects</a><a href="iostream-printing-and-reading.html">R. Quick reference</a></div>
+</aside>
+<main id="main" class="article">
+  <div class="breadcrumbs"><a href="../index.html">Lessons</a> › <a href="../index.html#ch-0">Chapter 0: Getting started</a></div>
+  <h1><span class="lesson-num">0.2</span> — What is a program?</h1>
+  <div class="meta"><span>📘 Chapter 0</span><span>⏱ about 1 min read</span><span>✍️ Beginner friendly</span></div>
+  <div class="reader-tools"><button class="js-bigger" type="button">A+ Bigger text</button><button class="js-smaller" type="button">A- Smaller text</button><button class="js-calm" type="button" aria-pressed="false">Calm reading: off</button><span class="hint">Read one box at a time. No rush.</span></div>
+  <div class="prose">
+<section class="box"><h2 id="a-program-is-a-list-of-steps">A program is a list of steps<a class="anchor" href="#a-program-is-a-list-of-steps" aria-label="Link to this section">#</a></h2><p>A <strong class="term">program</strong> is a list of steps that a computer follows. In order. One at a time.</p><p>Think of a recipe:</p><ol><li>Get a bowl.</li><li>Add flour.</li><li>Add water.</li><li>Mix.</li></ol><p>A computer program works the same way. It just has different steps, like "show this text" or "add these two numbers".</p><div class="note term"><div class="note-title"><span aria-hidden="true">📖</span>Code</div><div class="note-body"><p>The steps of a program, written in a language the computer tool can understand. Writing code is also called <strong class="term">programming</strong> or <strong class="term">coding</strong>.</p></div></div></section>
+<section class="box"><h2 id="computers-are-fast-not-smart">Computers are fast, not smart<a class="anchor" href="#computers-are-fast-not-smart" aria-label="Link to this section">#</a></h2><p>A computer does exactly what you tell it. Nothing more. Nothing less.</p><p>If you tell it to do something silly, it will do the silly thing, very fast. That is why we must be clear and exact when we write code.</p><div class="note key"><div class="note-title"><span aria-hidden="true">💡</span>Key idea</div><div class="note-body"><p>The computer never guesses what you meant. It only does what you wrote.</p></div></div></section>
+<section class="box"><h2 id="programming-languages">Programming languages<a class="anchor" href="#programming-languages" aria-label="Link to this section">#</a></h2><p>Computers only truly understand <strong class="term">machine code</strong>: long lists of 0s and 1s. That is very hard for people to write.</p><p>So we write in a <strong class="term">programming language</strong> instead. It looks a bit like English mixed with math. A special tool then turns our code into machine code.</p><div class="code-block"><div class="code-head"><span>C++</span><span class="code-tools"><button class="copy-btn" type="button">Copy</button></span></div><pre><code><span class="ln"><span class="tok-type">int</span> score = <span class="tok-number">10</span> + <span class="tok-number">5</span>;</span></code></pre></div><p>Even if you do not know C++ yet, you can probably guess: "make a score that is 10 plus 5".</p></section>
+  </div>
+  <div class="complete-bar"><span>Finished reading? Tick it off. Your progress is saved in this browser.</span><button class="complete-btn" type="button" data-slug="what-is-a-program">Mark this lesson as done</button></div>
+  <nav class="prevnext" aria-label="Lesson navigation"><a class="pn prev" href="how-this-guide-works.html"><small>← Previous</small><b>0.1 — How this guide works</b></a><a class="pn index" href="../index.html"><small>⌂</small><b>All lessons</b></a><a class="pn next" href="what-is-cpp.html"><small>Next →</small><b>0.3 — What is C++?</b></a></nav>
+  <p class="kbd-hint">Tip: press <kbd>←</kbd> / <kbd>→</kbd> to move between lessons, <kbd>/</kbd> to search.</p>
+</main>
+<nav class="toc" aria-label="On this page"><h4>On this page</h4><ol><li><a href="#a-program-is-a-list-of-steps">A program is a list of steps</a></li><li><a href="#computers-are-fast-not-smart">Computers are fast, not smart</a></li><li><a href="#programming-languages">Programming languages</a></li></ol></nav>
+</div></div>
+<footer class="site-footer"><div class="footer-inner"><span>CppSteps — C++ made easy for beginners. Read one box at a time. No rush.</span><span>98 lessons · <a href="../site-index.html">All lessons</a> · <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></span></div></footer>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
