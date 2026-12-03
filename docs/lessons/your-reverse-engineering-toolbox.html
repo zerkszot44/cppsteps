@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.7 — Your reverse engineering toolbox | CppSteps</title>
+<meta name="description" content="Static vs dynamic analysis Static analysis = studying the program without running it . You read its assembly and text. Dynamic analysis = running it u…">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f6e78'/><text x='16' y='22' font-size='14' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'>C++</text></svg>">
+<script>try{var t=JSON.parse(localStorage.getItem("cs-theme"));if(t)document.documentElement.setAttribute("data-theme",t);var s=JSON.parse(localStorage.getItem("cs-scale"));if(s)document.documentElement.style.setProperty("--scale",s)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-lesson-title="13.7 — Your reverse engineering toolbox" data-lesson-url="lessons/your-reverse-engineering-toolbox.html">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Open lesson menu">&#9776;</button>
+    <a class="brand" href="../index.html"><span class="brand-mark">C++</span><span>CppSteps<small>C++ made easy for beginners</small></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../index.html">Lessons</a>
+      <a href="../site-index.html">Site index</a>
+      <a href="../lessons/cheat-sheet.html">Cheat sheet</a>
+      <a href="../glossary.html">Glossary</a>
+      <a href="../resources.html">Resources</a>
+      <a href="../about.html">About</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Search lessons  ( / )" autocomplete="off" aria-label="Search lessons"><div id="search-results" class="search-results" role="listbox"></div></div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">&#9728;</button>
+    </div>
+  </div>
+</header>
+<div class="reading-progress"></div>
+<div class="page"><div class="lesson-layout">
+<aside class="sidebar" aria-label="Chapter lessons">
+  <h4>Chapter 13</h4><p class="chapter-name">Reverse engineering basics</p>
+  <ol><li><a href="what-is-reverse-engineering.html"><span class="num">13.1</span><span>What is reverse engineering?</span><span class="done-dot" data-status-for="what-is-reverse-engineering"></span></a></li><li><a href="from-cpp-to-a-program-file.html"><span class="num">13.2</span><span>From C++ to a program file</span><span class="done-dot" data-status-for="from-cpp-to-a-program-file"></span></a></li><li><a href="registers-and-instructions.html"><span class="num">13.3</span><span>Registers and instructions</span><span class="done-dot" data-status-for="registers-and-instructions"></span></a></li><li><a href="functions-in-assembly.html"><span class="num">13.4</span><span>Functions in assembly</span><span class="done-dot" data-status-for="functions-in-assembly"></span></a></li><li><a href="if-statements-and-loops-in-assembly.html"><span class="num">13.5</span><span>if statements and loops in assembly</span><span class="done-dot" data-status-for="if-statements-and-loops-in-assembly"></span></a></li><li><a href="structs-and-classes-in-memory.html"><span class="num">13.6</span><span>Structs and classes in memory</span><span class="done-dot" data-status-for="structs-and-classes-in-memory"></span></a></li><li><a href="your-reverse-engineering-toolbox.html" class="current" aria-current="page"><span class="num">13.7</span><span>Your reverse engineering toolbox</span><span class="done-dot" data-status-for="your-reverse-engineering-toolbox"></span></a></li><li><a href="project-make-and-crack-your-own-crackme.html"><span class="num">13.8</span><span>Project: make and crack your own crackme</span><span class="done-dot" data-status-for="project-make-and-crack-your-own-crackme"></span></a></li><li><a href="where-to-practise-legally.html"><span class="num">13.9</span><span>Where to practise legally</span><span class="done-dot" data-status-for="where-to-practise-legally"></span></a></li><li><a href="chapter-13-summary-and-quiz.html"><span class="num">13.x</span><span>Chapter 13 summary and quiz</span><span class="done-dot" data-status-for="chapter-13-summary-and-quiz"></span></a></li></ol>
+  <div class="other-chapters"><h4>All chapters</h4><a href="how-this-guide-works.html">0. Getting started</a><a href="statements-and-the-main-function.html">1. C++ basics</a><a href="what-is-a-type.html">2. Types of data</a><a href="math-operators.html">3. Operators</a><a href="if-make-a-choice.html">4. Making choices</a><a href="while-loops.html">5. Repeating things (loops)</a><a href="what-is-a-function.html">6. Functions</a><a href="two-kinds-of-errors.html">7. Fixing bugs (how not to get stuck)</a><a href="vector-a-list-that-grows.html">8. Holding lots of data</a><a href="memory-and-addresses.html">9. References and pointers</a><a href="enum-class-a-set-of-named-options.html">10. Grouping data: enums, structs and classes</a><a href="templates-code-for-any-type.html">11. Going further</a><a href="operator-overloading.html">12. Power tools and projects</a><a href="what-is-reverse-engineering.html">13. Reverse engineering basics</a><a href="warm-up-problems-chapters-1-4.html">P. Practice problems</a><a href="iostream-printing-and-reading.html">R. Quick reference</a></div>
+</aside>
+<main id="main" class="article">
+  <div class="breadcrumbs"><a href="../index.html">Lessons</a> › <a href="../index.html#ch-13">Chapter 13: Reverse engineering basics</a></div>
+  <h1><span class="lesson-num">13.7</span> — Your reverse engineering toolbox</h1>
+  <div class="meta"><span>📘 Chapter 13</span><span>⏱ about 2 min read</span><span>✍️ Beginner friendly</span></div>
+  <div class="reader-tools"><button class="js-bigger" type="button">A+ Bigger text</button><button class="js-smaller" type="button">A- Smaller text</button><button class="js-calm" type="button" aria-pressed="false">Calm reading: off</button><span class="hint">Read one box at a time. No rush.</span></div>
+  <div class="prose">
+<section class="box"><h2 id="static-vs-dynamic-analysis">Static vs dynamic analysis<a class="anchor" href="#static-vs-dynamic-analysis" aria-label="Link to this section">#</a></h2><ul><li><strong class="term">Static analysis</strong> = studying the program <strong class="term">without running it</strong>. You read its assembly and text.</li><li><strong class="term">Dynamic analysis</strong> = <strong class="term">running</strong> it under a debugger and watching what happens: registers, memory, which jumps are taken.</li></ul><p>Good reverse engineers use both, switching back and forth.</p></section>
+<section class="box"><h2 id="the-tools">The tools<a class="anchor" href="#the-tools" aria-label="Link to this section">#</a></h2><div class="table-scroll"><table><thead><tr><th>Tool</th><th>Type</th><th>What it's for</th></tr></thead><tbody><tr><td><code>strings</code></td><td>static</td><td>list all readable text in a file</td></tr><tr><td><code>objdump -d -M intel</code></td><td>static</td><td>quick disassembly on Linux</td></tr><tr><td><a href="https://ghidra-sre.org/" target="_blank" rel="noopener">Ghidra</a></td><td>static</td><td>free disassembler <strong class="term">and decompiler</strong> — turns assembly back into C-like code</td></tr><tr><td>IDA Free / Binary Ninja</td><td>static</td><td>popular alternatives to Ghidra</td></tr><tr><td><a href="https://x64dbg.com/" target="_blank" rel="noopener">x64dbg</a></td><td>dynamic</td><td>free debugger for Windows programs</td></tr><tr><td><code>gdb</code></td><td>dynamic</td><td>the classic debugger on Linux</td></tr><tr><td><a href="https://godbolt.org/" target="_blank" rel="noopener">Compiler Explorer</a></td><td>learning</td><td>see what any C++ turns into, instantly</td></tr></tbody></table></div><div class="note term"><div class="note-title"><span aria-hidden="true">📖</span>Decompiler</div><div class="note-body"><p>A tool that tries to turn assembly back into C-like source code. It can't bring back your original names or comments, but it's much faster to read than raw assembly.</p></div></div></section>
+<section class="box"><h2 id="a-simple-workflow">A simple workflow<a class="anchor" href="#a-simple-workflow" aria-label="Link to this section">#</a></h2><ol><li><strong class="term">Run it</strong> normally. What does it ask? What does it print?</li><li><strong class="term">strings</strong> it. Look for interesting messages ("Wrong password", file names, URLs).</li><li><strong class="term">Open it in Ghidra</strong>. Let it auto-analyse. Find <code>main</code> (or the function using those strings).</li><li><strong class="term">Read the decompiled code</strong>. Rename variables and functions as you understand them — this is the real work.</li><li><strong class="term">Debug it</strong> in x64dbg or gdb. Put breakpoints on interesting spots. Check your guesses by watching the values.</li></ol><div class="note tip"><div class="note-title"><span aria-hidden="true">👉</span>Tip</div><div class="note-body"><p>Use your debugger skills from <a href="using-a-debugger.html">7.5 — Using a debugger</a>: breakpoints, stepping and watching values work just the same — you're just looking at assembly instead of C++.</p></div></div></section>
+<section class="box"><h2 id="getting-started-with-ghidra">Getting started with Ghidra<a class="anchor" href="#getting-started-with-ghidra" aria-label="Link to this section">#</a></h2><ol><li>Install a recent <strong class="term">Java JDK</strong>, then download and unzip Ghidra.</li><li>Create a project, then <strong class="term">File → Import File</strong> and pick your program.</li><li>Double-click it and say <strong class="term">Yes</strong> to auto-analysis.</li><li>In the <strong class="term">Symbol Tree</strong>, find <code>main</code>. The <strong class="term">Decompile</strong> window shows C-like code next to the assembly.</li><li>Press <strong class="term">L</strong> to rename things. Your notes are saved in the project.</li></ol></section>
+  </div>
+  <div class="complete-bar"><span>Finished reading? Tick it off. Your progress is saved in this browser.</span><button class="complete-btn" type="button" data-slug="your-reverse-engineering-toolbox">Mark this lesson as done</button></div>
+  <nav class="prevnext" aria-label="Lesson navigation"><a class="pn prev" href="structs-and-classes-in-memory.html"><small>← Previous</small><b>13.6 — Structs and classes in memory</b></a><a class="pn index" href="../index.html"><small>⌂</small><b>All lessons</b></a><a class="pn next" href="project-make-and-crack-your-own-crackme.html"><small>Next →</small><b>13.8 — Project: make and crack your own crackme</b></a></nav>
+  <p class="kbd-hint">Tip: press <kbd>←</kbd> / <kbd>→</kbd> to move between lessons, <kbd>/</kbd> to search.</p>
+</main>
+<nav class="toc" aria-label="On this page"><h4>On this page</h4><ol><li><a href="#static-vs-dynamic-analysis">Static vs dynamic analysis</a></li><li><a href="#the-tools">The tools</a></li><li><a href="#a-simple-workflow">A simple workflow</a></li><li><a href="#getting-started-with-ghidra">Getting started with Ghidra</a></li></ol></nav>
+</div></div>
+<footer class="site-footer"><div class="footer-inner"><span>CppSteps — C++ made easy for beginners. Read one box at a time. No rush.</span><span>112 lessons · <a href="../site-index.html">All lessons</a> · <a href="../resources.html">Resources</a> · <a href="../certificate.html">Certificate</a> · <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></span></div></footer>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

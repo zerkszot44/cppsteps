@@ -68,7 +68,8 @@
     btn.addEventListener("click", function () {
       var sol = btn.nextElementSibling;
       var open = sol.classList.toggle("open");
-      btn.textContent = open ? "Hide answer" : "Show answer";
+      var what = btn.getAttribute("data-what") || "answer";
+      btn.textContent = (open ? "Hide " : "Show ") + what;
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
   });
@@ -300,4 +301,29 @@
       sec.style.display = any ? "" : "none";
     });
   });
+})();
+
+/* ---------- Certificate page ---------- */
+(function () {
+  "use strict";
+  var total = parseInt(document.body.getAttribute("data-total-lessons") || "0", 10);
+  if (!total) return;
+  var done = [];
+  try { done = JSON.parse(localStorage.getItem("cs-done")) || []; } catch (e) {}
+  var slugs = (window.SEARCH_INDEX || []).map(function (l) { return l.u.replace(/^lessons\//, "").replace(/\.html$/, ""); });
+  var n = slugs.filter(function (s) { return done.indexOf(s) !== -1; }).length;
+  var locked = document.getElementById("cert-locked"), unlocked = document.getElementById("cert-unlocked");
+  if (n < total) {
+    locked.querySelector(".cert-status").textContent = n + " of " + total + " lessons done — " + (total - n) + " to go!";
+    locked.querySelector(".progress-fill").style.width = (100 * n / total) + "%";
+    var next = slugs.filter(function (s) { return done.indexOf(s) === -1; })[0];
+    if (next) document.getElementById("cert-next").href = "lessons/" + next + ".html";
+    return;
+  }
+  locked.hidden = true; unlocked.hidden = false;
+  var input = document.getElementById("cert-name"), out = document.getElementById("cert-name-out");
+  try { input.value = JSON.parse(localStorage.getItem("cs-cert-name")) || ""; } catch (e) {}
+  function sync() { out.textContent = input.value.trim() || "Your Name"; try { localStorage.setItem("cs-cert-name", JSON.stringify(input.value)); } catch (e) {} }
+  input.addEventListener("input", sync); sync();
+  document.getElementById("cert-date").textContent = "Completed " + new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
 })();

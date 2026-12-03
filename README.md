@@ -6,11 +6,14 @@ A free, friendly guide to C++ for people who have never coded before. Short line
 
 ## What's inside
 
-- **98 lessons in 13 chapters**: from "what is a program?" through variables, loops, functions, debugging, vectors, pointers and classes, to templates, lambdas, threads, and two full projects (a text adventure and a to-do app)
+- **112 lessons in 14 chapters**: from "what is a program?" through variables, loops, functions, debugging, vectors, pointers and classes, to templates, lambdas, threads, and two full projects (a text adventure and a to-do app)
+- **Reverse engineering basics** (chapter 13): read x86-64 assembly, see how `if`s, loops, structs and virtual functions look once compiled, use Ghidra and a debugger, and build and crack your own crackme. It only works on your own programs and legal practice targets. Every assembly listing is real GCC output
+- **Practice problems** with ⭐ difficulty levels, hints and answers, plus assembly puzzles
 - **One idea per box.** Each lesson is split into small boxes you read one at a time
-- **▶ Run** button on every full program, which opens it in Compiler Explorer, ready to run in your browser
+- **▶ Run** button on every full program, and **🔍 See assembly** on reverse-engineering examples. Both open Compiler Explorer in your browser
 - **Quizzes** at the end of every chapter: instant-feedback multiple choice plus "show answer" exercises
-- **Glossary** of every new word, a **cheat sheet**, and quick-reference pages
+- **Glossary** of every new word, a **cheat sheet**, quick-reference pages, and a page of the best free **resources**
+- A printable **certificate** once you finish every lesson
 - Search (`/`), progress tracking, dark/light mode, bigger/smaller text, and a **calm reading** mode that dims everything except the box you're reading
 - Works on phones
 

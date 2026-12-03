@@ -489,3 +489,51 @@ body.calm .prose > .box:hover { border-color: var(--accent); }
 .g-def code { font-family: var(--mono); font-size: .86em; padding: 1px 5px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--border); }
 .g-def strong.term { color: var(--accent); }
 .g-src { font-size: 14px; }
+
+/* ---------- See-assembly button / asm blocks ---------- */
+.asm-btn { background: transparent; color: var(--accent); }
+[data-theme="dark"] .asm-btn { color: var(--accent); }
+.code-block.asm { border-left: 4px solid var(--accent-2); }
+
+/* ---------- Resources ---------- */
+.res-group h2 { font-family: var(--serif); font-size: 26px; margin: 34px 0 12px; }
+.res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.res-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border); color: var(--text); box-shadow: var(--shadow);
+  transition: border-color .15s, transform .15s;
+}
+.res-card:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-2px); }
+.res-card b { color: var(--accent); }
+.res-card span { font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+
+/* ---------- Certificate ---------- */
+.cert-link { font-weight: 600; white-space: nowrap; }
+.cert-locked { padding: 22px 24px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.cert-locked .progress-track { margin: 10px 0 16px; }
+.cert-status { font-weight: 700; font-size: 18px; }
+.cert-name-label { display: block; font-weight: 600; }
+.certificate {
+  position: relative; text-align: center; margin: 10px 0 24px; padding: 56px 40px 44px;
+  background: #fffdf7; color: #1f2328; border-radius: 6px;
+  border: 10px double #0f6e78; box-shadow: var(--shadow); font-family: var(--serif);
+}
+.cert-mark {
+  width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 16px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #0f6e78, #e0622b); color: #fff; font-family: var(--mono); font-weight: 700; font-size: 20px;
+}
+.cert-small { margin: 6px 0; color: #5f6672; font-size: 17px; }
+.cert-name { margin: 10px 0; font-size: 42px; font-weight: 700; color: #0f6e78; border-bottom: 2px solid #e2ded5; display: inline-block; padding: 0 30px 6px; min-width: 60%; }
+.cert-course { margin: 8px 0; font-size: 24px; font-weight: 700; }
+.cert-date { margin-top: 24px; color: #5f6672; font-family: var(--sans); font-size: 14px; }
+@media print {
+  .no-print, .site-footer, .to-top { display: none !important; }
+  .narrow { padding: 0; }
+  .certificate { box-shadow: none; margin: 0; }
+}
+
+/* ---------- Hints + difficulty tags ---------- */
+.hint-toggle { margin-right: 8px; border-color: var(--accent-2); color: var(--accent-2); }
+.hint-toggle:hover { background: color-mix(in srgb, var(--accent-2) 12%, transparent); }
+.solution.hint { border-top-color: color-mix(in srgb, var(--accent-2) 50%, transparent); margin-bottom: 12px; }
+.solution.hint + .solution-toggle { margin-top: 0; }

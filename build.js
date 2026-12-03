@@ -129,17 +129,55 @@ function runUrl(src) {
     executors: [{ compiler: { id: "g142", libs: [], options: "-std=c++20 -Wall" } }] }] };
   return "https://godbolt.org/clientstate/" + encodeURIComponent(Buffer.from(JSON.stringify(state)).toString("base64"));
 }
+/* Link that opens code in Compiler Explorer with the assembly output shown next to it. */
+function asmUrl(src, opt) {
+  const state = { sessions: [{ id: 1, language: "c++", source: withIncludes(src.replace(/\n+$/, "")) + "\n",
+    compilers: [{ id: "g142", options: opt, filters: { binary: false, execute: false, intel: true, demangle: true, labels: true,
+      directives: true, commentOnly: true, trim: false, libraryCode: true } }] }] };
+  return "https://godbolt.org/clientstate/" + encodeURIComponent(Buffer.from(JSON.stringify(state)).toString("base64"));
+}
+/* Tiny x86-64 assembly highlighter (Intel syntax). */
+const ASM_REGS = /^(r[a-d]x|r[sd]i|r[sb]p|r(8|9|1[0-5])[dwb]?|e[a-d]x|e[sd]i|e[sb]p|[a-d][xlh]|[sd]il|[sb]pl|rip|xmm\d+)$/;
+function asmLines(src) {
+  return src.split("\n").map(line => {
+    let out = "";
+    const ci = line.indexOf(";");
+    const code = ci >= 0 ? line.slice(0, ci) : line, comment = ci >= 0 ? line.slice(ci) : "";
+    if (/:\s*$/.test(code) && !/^\s/.test(code)) out = `<span class="tok-func">${esc(code)}</span>`;
+    else {
+      let first = true;
+      out = code.replace(/([A-Za-z_.][\w.]*)|(0x[0-9a-fA-F]+|\b\d+\b)|([^A-Za-z_.0-9]+)/g, (m, word, num, other) => {
+        if (word) {
+          if (first) { first = false; return `<span class="tok-keyword">${esc(word)}</span>`; }
+          if (ASM_REGS.test(word)) return `<span class="tok-type">${esc(word)}</span>`;
+          if (/^(QWORD|DWORD|WORD|BYTE|PTR)$/.test(word)) return `<span class="tok-pre">${esc(word)}</span>`;
+          return `<span class="tok-func">${esc(word)}</span>`;
+        }
+        if (num) return `<span class="tok-number">${esc(num)}</span>`;
+        return esc(other);
+      });
+    }
+    if (comment) out += `<span class="tok-comment">${esc(comment)}</span>`;
+    return `<span class="ln">${out || " "}</span>`;
+  }).join("");
+}
 function codeBlock(src, info) {
   const parts = info.trim().split(/\s+/);
   const lang = parts[0] || "text";
   const flags = parts.slice(1);
   const isOut = lang === "output";
-  const label = isOut ? "Output" : flags.includes("bad") ? "C++ — wrong ✗" : flags.includes("good") ? "C++ — right ✓" : lang === "cpp" ? "C++" : lang;
+  const isAsm = lang === "asm";
+  const label = isOut ? "Output" : isAsm ? (flags.includes("O0") ? "Assembly (x86-64, GCC -O0)" : "Assembly (x86-64, GCC -O1)")
+    : flags.includes("bad") ? "C++ — wrong ✗" : flags.includes("good") ? "C++ — right ✓" : lang === "cpp" ? "C++" : lang;
   const cls = ["code-block", isOut ? "output" : "", flags.includes("bad") ? "bad" : "", flags.includes("good") ? "good" : ""].filter(Boolean).join(" ");
   const runnable = lang === "cpp" && !flags.includes("bad") && !flags.includes("norun") && /\bint\s+main\s*\(/.test(src);
-  const tools = isOut ? "" : `<span class="code-tools">${runnable ? `<a class="run-btn" href="${runUrl(src)}" target="_blank" rel="noopener" title="Open this program in Compiler Explorer and run it">▶ Run</a>` : ""}<button class="copy-btn" type="button">Copy</button></span>`;
-  return `<div class="${cls}"><div class="code-head"><span>${esc(label)}</span>${tools}</div>` +
-    `<pre><code>${codeLines(src.replace(/\n+$/, ""), lang === "cpp")}</code></pre></div>`;
+  const showAsm = lang === "cpp" && (flags.includes("asm") || flags.includes("asm0"));
+  const asmBtn = showAsm ? `<a class="run-btn asm-btn" href="${asmUrl(src, flags.includes("asm0") ? "-O0" : "-O1")}" target="_blank" rel="noopener" title="Open in Compiler Explorer and see the assembly the compiler makes">🔍 See assembly</a>` : "";
+  const runBtn = runnable ? `<a class="run-btn" href="${runUrl(src)}" target="_blank" rel="noopener" title="Open this program in Compiler Explorer and run it">▶ Run</a>` : "";
+  const tools = isOut ? "" : `<span class="code-tools">${asmBtn}${runBtn}<button class="copy-btn" type="button">Copy</button></span>`;
+  const body = isAsm ? asmLines(src.replace(/\n+$/, "")) : codeLines(src.replace(/\n+$/, ""), lang === "cpp");
+  return `<div class="${cls}${isAsm ? " asm" : ""}"><div class="code-head"><span>${esc(label)}</span>${tools}</div>` +
+    `<pre><code>${body}</code></pre></div>`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -199,10 +237,15 @@ function renderBlocks(lines) {
       if (type === "question") {
         questionCounter++;
         const split = buf.findIndex(l => /^---answer\s*$/.test(l));
-        const q = split === -1 ? buf : buf.slice(0, split);
+        const hintAt = buf.findIndex(l => /^---hint\s*$/.test(l));
+        const qEnd = hintAt !== -1 ? hintAt : split === -1 ? buf.length : split;
+        const q = buf.slice(0, qEnd);
+        const hint = hintAt === -1 ? null : buf.slice(hintAt + 1, split === -1 ? buf.length : split);
         const a = split === -1 ? [] : buf.slice(split + 1);
-        html += `<div class="question"><div class="q-label">Question #${questionCounter}</div><div class="q-body">${renderBlocks(q)}</div>` +
-          `<button class="solution-toggle" type="button" aria-expanded="false">Show answer</button><div class="solution">${renderBlocks(a)}</div></div>`;
+        const label = title ? `${esc(title)}` : `Question #${questionCounter}`;
+        html += `<div class="question"><div class="q-label">${label}</div><div class="q-body">${renderBlocks(q)}</div>` +
+          (hint ? `<button class="solution-toggle hint-toggle" type="button" aria-expanded="false" data-what="hint">Show hint</button><div class="solution hint">${renderBlocks(hint)}</div>` : "") +
+          `<button class="solution-toggle" type="button" aria-expanded="false" data-what="answer">Show answer</button><div class="solution">${renderBlocks(a)}</div></div>`;
       } else if (type === "choice") {
         mcqCounter++;
         const split = buf.findIndex(l => /^---why\s*$/.test(l));
@@ -321,6 +364,7 @@ function layout({ title, root, active, body, bodyAttrs = "", description = TAGLI
       <a href="${root}site-index.html"${active === "index" ? ' class="active"' : ""}>Site index</a>
       <a href="${root}${bySlug.has("cheat-sheet") ? "lessons/cheat-sheet.html" : "index.html"}"${active === "cheat" ? ' class="active"' : ""}>Cheat sheet</a>
       <a href="${root}glossary.html"${active === "glossary" ? ' class="active"' : ""}>Glossary</a>
+      <a href="${root}resources.html"${active === "resources" ? ' class="active"' : ""}>Resources</a>
       <a href="${root}about.html"${active === "about" ? ' class="active"' : ""}>About</a>
     </nav>
     <div class="header-tools">
@@ -330,7 +374,7 @@ function layout({ title, root, active, body, bodyAttrs = "", description = TAGLI
   </div>
 </header>
 ${body}
-<footer class="site-footer"><div class="footer-inner"><span>${SITE_NAME} — ${TAGLINE}. Read one box at a time. No rush.</span><span>${written.length} lessons · <a href="${root}site-index.html">All lessons</a> · <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></span></div></footer>
+<footer class="site-footer"><div class="footer-inner"><span>${SITE_NAME} — ${TAGLINE}. Read one box at a time. No rush.</span><span>${written.length} lessons · <a href="${root}site-index.html">All lessons</a> · <a href="${root}resources.html">Resources</a> · <a href="${root}certificate.html">Certificate</a> · <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></span></div></footer>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
 <script src="${root}assets/search-index.js"></script>
 <script src="${root}assets/app.js"></script>
@@ -419,7 +463,7 @@ int main()
     </div>
     <div class="hero-code">${heroCode}</div>
   </section>
-  <div class="progress-card"><span class="label">Your progress</span><div class="progress-track"><div class="progress-fill"></div></div><span class="count"></span></div>
+  <div class="progress-card"><span class="label">Your progress</span><div class="progress-track"><div class="progress-fill"></div></div><span class="count"></span><a class="cert-link" href="certificate.html">🎓 Certificate</a></div>
   <div class="legend"><span>✓ = lessons you marked as done</span><span>📦 Every lesson ends with a short quiz or summary</span><span>⌨ Press <kbd>/</kbd> to search</span></div>
   <div class="chapters">
 ${chaptersHtml}
@@ -471,6 +515,74 @@ function aboutPage() {
 }
 function first() { return written[0]; }
 
+const RESOURCES = [
+  { title: "Look things up (C++ reference)", items: [
+    ["cppreference.com", "https://en.cppreference.com/", "The most complete and accurate C++ reference. Dense, but always right. Use it when you need exact details."],
+    ["Learn C++ (learncpp.com)", "https://www.learncpp.com/", "A very detailed free tutorial. A great next step when you want the deeper “why” behind each topic."],
+    ["hacking C++", "https://hackingcpp.com/", "Beautiful cheat sheets and diagrams for the standard library and algorithms."],
+    ["isocpp.org FAQ", "https://isocpp.org/faq", "Answers to common questions, from the people who look after C++."],
+  ]},
+  { title: "Write and run code online", items: [
+    ["Compiler Explorer", "https://godbolt.org/", "Run C++ in your browser and see the assembly it turns into. Our ▶ Run and 🔍 See assembly buttons open here."],
+    ["C++ Insights", "https://cppinsights.io/", "Shows what the compiler secretly adds to your code (great for range-for loops, lambdas and templates)."],
+    ["OnlineGDB", "https://www.onlinegdb.com/online_c++_compiler", "A simple online compiler with a debugger built in."],
+  ]},
+  { title: "Practise C++", items: [
+    ["Exercism — C++ track", "https://exercism.org/tracks/cpp", "Free exercises with automatic tests and optional human mentoring."],
+    ["Advent of Code", "https://adventofcode.com/", "Fun yearly puzzles. Solve them in C++ to level up your problem solving."],
+    ["HackerRank — C++", "https://www.hackerrank.com/domains/cpp", "Short coding challenges. Good for practising loops, strings and vectors."],
+  ]},
+  { title: "Tools to install", items: [
+    ["Visual Studio Community", "https://visualstudio.microsoft.com/vs/community/", "Free all-in-one C++ IDE for Windows with a great debugger."],
+    ["VS Code + C/C++ extension", "https://code.visualstudio.com/docs/languages/cpp", "A light editor that works on Windows, Mac and Linux."],
+    ["AddressSanitizer", "https://clang.llvm.org/docs/AddressSanitizer.html", "A compiler option that catches memory bugs while your program runs."],
+  ]},
+  { title: "Reverse engineering", items: [
+    ["Reverse Engineering for Beginners (free book)", "https://beginners.re/", "Dennis Yurichev’s huge free book. Shows how code becomes assembly on many CPUs."],
+    ["Ghidra", "https://ghidra-sre.org/", "Free disassembler and decompiler. The usual first RE tool."],
+    ["x64dbg", "https://x64dbg.com/", "Free, open-source debugger for Windows programs."],
+    ["Hackaday: Intro to RE with Ghidra", "https://hackaday.io/course/172292-introduction-to-reverse-engineering-with-ghidra", "A free video course that walks through Ghidra step by step."],
+    ["Malware Unicorn RE101", "https://malwareunicorn.org/workshops/re101.html", "A free hands-on workshop on reversing x86 programs."],
+    ["crackmes.one", "https://crackmes.one/", "Small programs made to be reversed, legally, with difficulty ratings. Start with level 1."],
+    ["picoCTF", "https://picoctf.org/", "A free beginner-friendly security competition with a “Reverse Engineering” category, open all year."],
+    ["Root-Me", "https://www.root-me.org/en/Challenges/Cracking/", "Hundreds of cracking challenges, sorted by difficulty."],
+  ]},
+];
+function resourcesPage() {
+  const body = `<main id="main" class="page"><div class="narrow">
+  <h1>Resources</h1>
+  <p>The best free places to keep learning. Everything here is free to use.</p>
+  ${RESOURCES.map(g => `<section class="res-group"><h2>${esc(g.title)}</h2><div class="res-grid">${g.items.map(([name, url, desc]) =>
+    `<a class="res-card" href="${url}" target="_blank" rel="noopener"><b>${esc(name)} ↗</b><span>${esc(desc)}</span></a>`).join("")}</div></section>`).join("")}
+</div></main>`;
+  return layout({ title: `Resources | ${SITE_NAME}`, root: "", active: "resources", body });
+}
+function certificatePage() {
+  const body = `<main id="main" class="page"><div class="narrow">
+  <h1 class="no-print">Your certificate</h1>
+  <div id="cert-locked" class="cert-locked">
+    <p class="cert-status"></p>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+    <p>Mark every lesson as done (the button at the bottom of each lesson) to unlock your printable certificate. Your progress is saved in this browser.</p>
+    <a class="btn primary" id="cert-next" href="index.html">Keep going →</a>
+  </div>
+  <div id="cert-unlocked" hidden>
+    <label class="cert-name-label no-print">Your name: <input id="cert-name" class="filter-input" type="text" maxlength="60" placeholder="Type your name"></label>
+    <div class="certificate" id="certificate">
+      <div class="cert-mark">C++</div>
+      <p class="cert-small">This certifies that</p>
+      <p class="cert-name" id="cert-name-out">Your Name</p>
+      <p class="cert-small">has completed all ${written.length} lessons of</p>
+      <p class="cert-course">${SITE_NAME} — ${TAGLINE}</p>
+      <p class="cert-small">from the very first program to classes, templates and reverse engineering.</p>
+      <p class="cert-date" id="cert-date"></p>
+    </div>
+    <p class="no-print"><button class="btn primary" type="button" onclick="window.print()">🖨 Print or save as PDF</button></p>
+  </div>
+</div></main>`;
+  return layout({ title: `Certificate | ${SITE_NAME}`, root: "", active: "", body, bodyAttrs: `data-total-lessons="${written.length}"` });
+}
+
 function glossaryPage() {
   const entries = [...glossary.values()].sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }));
   const letterOf = t => /^[A-Za-z]/.test(t) ? t[0].toUpperCase() : "#";
@@ -501,6 +613,8 @@ fs.writeFileSync(path.join(OUT, "index.html"), homePage());
 fs.writeFileSync(path.join(OUT, "site-index.html"), siteIndexPage());
 fs.writeFileSync(path.join(OUT, "about.html"), aboutPage());
 fs.writeFileSync(path.join(OUT, "glossary.html"), glossaryPage());
+fs.writeFileSync(path.join(OUT, "resources.html"), resourcesPage());
+fs.writeFileSync(path.join(OUT, "certificate.html"), certificatePage());
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
 const searchIndex = written.map(l => ({ n: l.num, t: l.title, u: l.url, h: l.headings, x: l.text.slice(0, 4000) }));
 fs.writeFileSync(path.join(OUT, "assets", "search-index.js"), "window.SEARCH_INDEX=" + JSON.stringify(searchIndex) + ";\n");
