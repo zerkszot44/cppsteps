@@ -94,6 +94,11 @@ function tipKeyForCode(c) {
   const mem = t.match(/(?:\.|->)([A-Za-z_]\w*)\s*(\(.*)?;?$/); if (mem) cands.push("." + mem[1]);
   const q = t.match(/^(std::\w+)/); if (q) cands.push(q[1]);
   cands.push("asm:" + t);
+  if (/^\.L\d+:?$/.test(t)) cands.push("asm:.L");
+  if (/^'(\\.|[^'])'$/.test(t)) cands.push("'x'");
+  if (/^[A-Za-z_]\w*\[[\w ]+\]$/.test(t)) cands.push("v[i]");
+  if (/^\w+\+\+$/.test(t)) cands.push("x++");
+  if (/^--\w+$/.test(t)) cands.push("--x");
   return cands.find(k => TIPS.has(k)) || null;
 }
 function tokenizeCpp(src) {
@@ -196,16 +201,20 @@ function asmLines(src) {
     let out = "";
     const ci = line.indexOf(";");
     const code = ci >= 0 ? line.slice(0, ci) : line, comment = ci >= 0 ? line.slice(ci) : "";
-    if (/:\s*$/.test(code) && !/^\s/.test(code)) out = `<span class="tok-func">${esc(code)}</span>`;
+    if (/:\s*$/.test(code) && !/^\s/.test(code)) {
+      const lk = /^\.L\d+:/.test(code) ? "asm:.L" : "asm:label";
+      out = `<span class="tok-func"${TIPS.has(lk) ? tipAttr(lk) : ""}>${esc(code)}</span>`;
+    }
     else {
       let first = true;
       out = code.replace(/([A-Za-z_.][\w.]*)|(0x[0-9a-fA-F]+|\b\d+\b)|([^A-Za-z_.0-9]+)/g, (m, word, num, other) => {
         if (word) {
-          const at = TIPS.has("asm:" + word) ? tipAttr("asm:" + word) : "";
+          const ak = /^\.L\d+$/.test(word) ? "asm:.L" : "asm:" + word;
+          const at = TIPS.has(ak) ? tipAttr(ak) : "";
           if (first) { first = false; return `<span class="tok-keyword"${at}>${esc(word)}</span>`; }
           if (ASM_REGS.test(word)) return `<span class="tok-type"${at}>${esc(word)}</span>`;
           if (/^(QWORD|DWORD|WORD|BYTE|PTR)$/.test(word)) return `<span class="tok-pre"${at}>${esc(word)}</span>`;
-          return `<span class="tok-func">${esc(word)}</span>`;
+          return `<span class="tok-func"${at}>${esc(word)}</span>`;
         }
         if (num) return `<span class="tok-number">${esc(num)}</span>`;
         return esc(other);

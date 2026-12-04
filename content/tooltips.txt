@@ -258,3 +258,47 @@ std::mutex | 12.6 | A lock. Only one thread can hold it at a time, so two thread
 .text | 13.2 | The part of a program file that holds the machine code (the instructions).
 .rodata | 13.2 | "Read-only data": the part of a program file that holds fixed text and numbers.
 .rdata | 13.2 | Windows' name for the read-only data part of a program file (fixed text and numbers).
+
+# ---------- More words (round 2) ----------
+int main() | 1.1 | Where every C++ program starts. The computer runs the lines inside `main` from top to bottom.
+return 0; | 1.1 | Ends `main` and tells the computer "everything went fine". 0 means success.
+x++ | 3.2 | Adds 1 to `x`, like `++x`. Used on its own line, both do the same thing.
+--x | 3.2 | Takes 1 away from `x`. Same as `x = x - 1`.
+'x' | 2.5 | A single character, written in single quotes. `'A'` is one letter; `"A"` would be text.
+v[i] | 8.1 | Gets item number `i` from a list or string. Counting starts at 0, so `v[0]` is the first one.
+x += 5 | 3.2 | Adds 5 to `x`. A shortcut for `x = x + 5`.
+int / int | 3.1 | Dividing two whole numbers throws away the part after the point: `7 / 2` is `3`, not `3.5`.
+public: | 10.3 | Everything after this can be used from outside the class.
+private: | 10.3 | Everything after this can only be used by the class's own functions.
+m_ | 10.3 | A naming habit: `m_` at the start means "this is a member variable of the class".
+operator<< | 12.1 | Teaches `<<` how to work with your own type, so you can write `std::cout << myThing`.
+operator== | 12.1 | Teaches `==` how to compare two of your own objects.
+for (const auto& x : list) | 8.2 | Goes through every item in `list`, one at a time, calling each one `x`. No copies, no changes.
+while (true) | 5.1 | A loop that never stops by itself. Something inside must `break` or `return` to get out.
+static_cast<type>(value) | 2.8 | Changes a value into another type on purpose, like `static_cast<double>(7)`.
+static_cast<new_type>(value) | 2.8 | Changes a value into another type on purpose, like `static_cast<double>(7)`.
+static_cast | 2.8 | Changes a value into another type on purpose, like `static_cast<double>(7)`.
+std::floor | R.5 | Rounds down to the whole number below: `std::floor(2.9)` is `2`.
+std::ceil | R.5 | Rounds up to the whole number above: `std::ceil(2.1)` is `3`.
+std::sin | R.5 | The sine of an angle. The angle is in radians, not degrees.
+std::cos | R.5 | The cosine of an angle. The angle is in radians, not degrees.
+std::numeric_limits | R.5 | Tells you the biggest and smallest values a type can hold.
+push_back | 8.1 | Adds an item to the end of a vector: `v.push_back(5);`.
+find | 8.5 | Searches for something. On a string, `s.find("cat")` gives where it starts, or `std::string::npos` if it's not there.
+length | 2.6 | How many characters a string has: `s.length()`.
+substr | 8.5 | Cuts out part of a string: `s.substr(start, howMany)`.
+sort | 11.2 | Puts a list in order, smallest first: `std::sort(v.begin(), v.end());`.
+malloc | 9.6 | The old C way to ask for memory. In C++ use `std::make_unique` instead.
+.txt | 11.5 | A plain text file. Easy to read and write from C++.
+gdb | 7.5 | A free debugger. It lets you run a program one line at a time and look inside it.
+asm:.L | 13.5 | A label: a name for a spot in the code. Jumps like `jmp .L3` go to the line marked `.L3:`.
+asm:label | 13.4 | The start of a function. The compiler names it after the function and its parameter types.
+asm:r8 | 13.4 | A 64-bit register. Holds the 5th whole-number argument when a function is called (on Linux).
+asm:r9 | 13.4 | A 64-bit register. Holds the 6th whole-number argument when a function is called (on Linux).
+asm:esp | 13.4 | The lower 32 bits of `rsp`, the stack pointer, which marks the top of the stack.
+asm:rip | 13.3 | The instruction pointer: the address of the next instruction to run.
+asm:movzx | 13.6 | Copies a small value into a bigger register and fills the extra bits with zeros.
+asm:xor | 13.3 | Bitwise "exclusive or". `xor eax, eax` is a quick way to set `eax` to 0.
+asm:shl | 13.3 | Shifts bits to the left. Each step multiplies by 2.
+asm:sar | 13.3 | Shifts bits to the right, keeping the sign. Each step divides by 2.
+asm:BYTE | 13.6 | Means "1 byte" when reading or writing memory.
