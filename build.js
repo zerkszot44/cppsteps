@@ -72,8 +72,32 @@ const TYPES = new Set(("void bool char char8_t char16_t char32_t wchar_t short i
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escAttr = s => esc(s).replace(/"/g, "&quot;");
 
+/* ---------- Hover tooltips: content/tooltips.txt ("word | lesson | explanation") ---------- */
+const TIPS = new Map();
+{
+  const tf = path.join(SRC, "tooltips.txt");
+  if (fs.existsSync(tf)) {
+    for (const raw of fs.readFileSync(tf, "utf8").replace(/\r\n/g, "\n").split("\n")) {
+      if (!raw.trim() || raw.startsWith("#")) continue;
+      const m = raw.match(/^(.+?)\s+\|\s+(\S+)\s+\|\s+(.+)$/);
+      if (!m) { console.warn("  ! tooltips.txt: can't read line: " + raw); continue; }
+      TIPS.set(m[1].trim(), { lesson: m[2] === "-" ? null : m[2], desc: m[3].trim() });
+    }
+  }
+}
+const tipAttr = key => ` data-tip="${escAttr(key)}"`;
+/* Find the dictionary key for an inline `code` snippet like `std::cout`, `v.push_back(x)` or `#include <vector>`. */
+function tipKeyForCode(c) {
+  const t = c.trim();
+  const cands = [t, t.replace(/;$/, ""), t.replace(/\(.*\)?;?$/, "")];
+  const hdr = t.match(/<[a-z_]+>/); if (hdr) cands.push(hdr[0]);
+  const mem = t.match(/(?:\.|->)([A-Za-z_]\w*)\s*(\(.*)?;?$/); if (mem) cands.push("." + mem[1]);
+  const q = t.match(/^(std::\w+)/); if (q) cands.push(q[1]);
+  cands.push("asm:" + t);
+  return cands.find(k => TIPS.has(k)) || null;
+}
 function tokenizeCpp(src) {
-  const re = /(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/)|(^[ \t]*#[^\n]*)|("(?:\\.|[^"\\\n])*")|('(?:\\.|[^'\\\n])+')|(\b\d[\d.']*(?:e[+-]?\d+)?[fFuUlL]*\b)|([A-Za-z_]\w*)/gm;
+  const re = /(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/)|(^[ \t]*#[^\n]*)|("(?:\\.|[^"\\\n])*")|('(?:\\.|[^'\\\n])+')|(\b\d[\d.']*(?:e[+-]?\d+)?[fFuUlL]*\b)|(std::[A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)|([A-Za-z_]\w*)|(<<|>>|::|->|==|!=|<=|>=|&&|\|\||\+\+|--|\+=|-=|\*=|\/=|%=|%|&)/gm;
   const toks = [];
   let last = 0, m;
   while ((m = re.exec(src))) {
@@ -83,13 +107,30 @@ function tokenizeCpp(src) {
     else if (m[3]) cls = "pre";
     else if (m[4] || m[5]) cls = "string";
     else if (m[6]) cls = "number";
-    else if (m[7]) {
-      const w = m[7];
+    let tip = null;
+    if (m[7]) {
+      const q = m[7];
+      cls = /^\s*\(/.test(src.slice(re.lastIndex)) ? "func" : "type";
+      tip = TIPS.has(q) ? q : TIPS.has(q.split("::").slice(0, 2).join("::")) ? q.split("::").slice(0, 2).join("::") : null;
+    } else if (m[8]) {
+      const w = m[8];
+      const before = src.slice(Math.max(0, m.index - 2), m.index);
       if (KEYWORDS.has(w)) cls = "keyword";
       else if (TYPES.has(w)) cls = "type";
       else if (/^\s*\(/.test(src.slice(re.lastIndex))) cls = "func";
+      if (/(\.|->)$/.test(before) && TIPS.has("." + w)) tip = "." + w;
+      else if (!/(\.|->)$/.test(before) && TIPS.has(w) && !/^(size|length|find|end|begin)$/.test(w)) tip = w;
+    } else if (m[9]) {
+      const op = m[9];
+      const prev = src[m.index - 1] || " ", next = src[m.index + op.length] || " ";
+      const spaced = /\s/.test(prev) && /\s/.test(next);
+      // << and >> only when written with spaces (so vector<vector<int>> isn't mistaken for input),
+      // single & only when NOT spaced (so bitwise "x & 1" isn't called a reference)
+      if ((op === "<<" || op === ">>") && !spaced) tip = null;
+      else if (op === "&" && spaced) tip = null;
+      else if (TIPS.has(op)) tip = op;
     }
-    toks.push([cls, m[0]]);
+    toks.push([cls, m[0], tip]);
     last = re.lastIndex;
   }
   if (last < src.length) toks.push(["", src.slice(last)]);
@@ -98,10 +139,22 @@ function tokenizeCpp(src) {
 function codeLines(src, highlight) {
   const toks = highlight ? tokenizeCpp(src) : [["", src]];
   const lines = [""];
-  for (const [cls, text] of toks) {
+  for (const [cls, text, tip] of toks) {
+    if (cls === "pre") {
+      const pm = text.match(/^(\s*)(#\s*\w+)(\s*)(<[^>]+>|"[^"]*")?(.*)$/);
+      if (pm) {
+        const dk = pm[2].replace(/\s+/g, "");
+        lines[lines.length - 1] += esc(pm[1]) + `<span class="tok-pre"${TIPS.has(dk) ? tipAttr(dk) : ""}>${esc(pm[2])}</span>` + esc(pm[3]) +
+          (pm[4] ? `<span class="tok-string"${TIPS.has(pm[4]) ? tipAttr(pm[4]) : ""}>${esc(pm[4])}</span>` : "") +
+          (pm[5] ? `<span class="tok-pre">${esc(pm[5])}</span>` : "");
+        continue;
+      }
+    }
     text.split("\n").forEach((part, i) => {
       if (i > 0) lines.push("");
-      if (part) lines[lines.length - 1] += cls ? `<span class="tok-${cls}">${esc(part)}</span>` : esc(part);
+      if (!part) return;
+      const attrs = tip ? tipAttr(tip) : "";
+      lines[lines.length - 1] += (cls || tip) ? `<span${cls ? ` class="tok-${cls}"` : ""}${attrs}>${esc(part)}</span>` : esc(part);
     });
   }
   return lines.map(l => `<span class="ln">${l || " "}</span>`).join("");
@@ -148,9 +201,10 @@ function asmLines(src) {
       let first = true;
       out = code.replace(/([A-Za-z_.][\w.]*)|(0x[0-9a-fA-F]+|\b\d+\b)|([^A-Za-z_.0-9]+)/g, (m, word, num, other) => {
         if (word) {
-          if (first) { first = false; return `<span class="tok-keyword">${esc(word)}</span>`; }
-          if (ASM_REGS.test(word)) return `<span class="tok-type">${esc(word)}</span>`;
-          if (/^(QWORD|DWORD|WORD|BYTE|PTR)$/.test(word)) return `<span class="tok-pre">${esc(word)}</span>`;
+          const at = TIPS.has("asm:" + word) ? tipAttr("asm:" + word) : "";
+          if (first) { first = false; return `<span class="tok-keyword"${at}>${esc(word)}</span>`; }
+          if (ASM_REGS.test(word)) return `<span class="tok-type"${at}>${esc(word)}</span>`;
+          if (/^(QWORD|DWORD|WORD|BYTE|PTR)$/.test(word)) return `<span class="tok-pre"${at}>${esc(word)}</span>`;
           return `<span class="tok-func">${esc(word)}</span>`;
         }
         if (num) return `<span class="tok-number">${esc(num)}</span>`;
@@ -184,7 +238,12 @@ function codeBlock(src, info) {
 /* 3. Mini markup → HTML                                               */
 /* ------------------------------------------------------------------ */
 let currentLesson = null;
-function inline(text) {
+function glossaryKeyFor(word) {
+  const w = word.toLowerCase().replace(/^(the|a|an)\s+/, "");
+  for (const k of [w, w.replace(/s$/, ""), w.replace(/es$/, "")]) if (glossary.has(k)) return k;
+  return null;
+}
+function inline(text, opts = {}) {
   const codes = [];
   let s = text.replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
   s = esc(s);
@@ -194,9 +253,15 @@ function inline(text) {
     return `<a href="${l.slug}.html">${label ? label : `${l.num} — ${esc(l.title)}`}</a>`;
   });
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`);
-  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong class="term">$1</strong>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, (_, w) => {
+    const g = opts.noTips ? null : glossaryKeyFor(w.replace(/<[^>]+>/g, ""));
+    return g ? `<strong class="term has-tip"${tipAttr("g:" + g)} tabindex="0">${w}</strong>` : `<strong class="term">${w}</strong>`;
+  });
   s = s.replace(/(^|[^\w*])\*([^*\n]+)\*(?!\w)/g, "$1<em>$2</em>");
-  s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${esc(codes[+i])}</code>`);
+  s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => {
+    const k = opts.noTips ? null : tipKeyForCode(codes[+i]);
+    return k ? `<code class="has-tip"${tipAttr(k)} tabindex="0">${esc(codes[+i])}</code>` : `<code>${esc(codes[+i])}</code>`;
+  });
   return s;
 }
 const NOTE_TITLES = { key: "Key idea", best: "Good habit", warn: "Watch out", tip: "Tip", term: "Word to know", adv: "Extra (skip it if you like)" };
@@ -377,6 +442,7 @@ ${body}
 <footer class="site-footer"><div class="footer-inner"><span>${SITE_NAME} — ${TAGLINE}. Read one box at a time. No rush.</span><span>${written.length} lessons · <a href="${root}site-index.html">All lessons</a> · <a href="${root}resources.html">Resources</a> · <a href="${root}certificate.html">Certificate</a> · <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></span></div></footer>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
 <script src="${root}assets/search-index.js"></script>
+<script src="${root}assets/tips.js"></script>
 <script src="${root}assets/app.js"></script>
 </body>
 </html>
@@ -608,6 +674,7 @@ fs.mkdirSync(path.join(OUT, "lessons"), { recursive: true });
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
 for (const f of fs.readdirSync(path.join(__dirname, "assets"))) fs.copyFileSync(path.join(__dirname, "assets", f), path.join(OUT, "assets", f));
 
+for (const l of written) renderLesson(l);   // first pass: collect glossary words so tooltips can use them
 for (const l of written) fs.writeFileSync(path.join(OUT, l.url), lessonPage(l));
 fs.writeFileSync(path.join(OUT, "index.html"), homePage());
 fs.writeFileSync(path.join(OUT, "site-index.html"), siteIndexPage());
@@ -616,6 +683,22 @@ fs.writeFileSync(path.join(OUT, "glossary.html"), glossaryPage());
 fs.writeFileSync(path.join(OUT, "resources.html"), resourcesPage());
 fs.writeFileSync(path.join(OUT, "certificate.html"), certificatePage());
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
+{
+  // tips.js: key -> [title, html, lesson url]. URLs are relative to the site root; app.js adds the right prefix.
+  const out = {};
+  const rootLinks = h => h.replace(/href="(?!https?:|#|\.\.\/|lessons\/)([^"]+\.html)/g, 'href="lessons/$1');
+  for (const [key, t] of TIPS) {
+    const l = t.lesson && byNum.get(t.lesson);
+    if (t.lesson && !l) console.warn(`  ! tooltips.txt: "${key}" points to unknown lesson ${t.lesson}`);
+    out[key] = [key.replace(/^asm:/, ""), inline(t.desc, { noTips: true }), l ? l.url : "", l ? `${l.num} — ${l.title}` : ""];
+  }
+  for (const [key, g] of glossary) {
+    const firstPara = (g.html.match(/<p>[\s\S]*?<\/p>/) || [g.html])[0].replace(/ data-tip="[^"]*"| tabindex="0"| class="has-tip"/g, "").replace(/class="term has-tip"/g, 'class="term"');
+    out["g:" + key] = [g.term, rootLinks(firstPara), g.lesson.url, `${g.lesson.num} — ${g.lesson.title}`];
+  }
+  fs.writeFileSync(path.join(OUT, "assets", "tips.js"), "window.CPP_TIPS=" + JSON.stringify(out) + ";\n");
+  console.log(`Tooltips: ${TIPS.size} code words + ${glossary.size} glossary words`);
+}
 const searchIndex = written.map(l => ({ n: l.num, t: l.title, u: l.url, h: l.headings, x: l.text.slice(0, 4000) }));
 fs.writeFileSync(path.join(OUT, "assets", "search-index.js"), "window.SEARCH_INDEX=" + JSON.stringify(searchIndex) + ";\n");
 

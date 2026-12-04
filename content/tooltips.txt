@@ -1,0 +1,260 @@
+# Hover tooltips for code.  Format:  word | lesson number (or -) | plain-language explanation
+# `backticks` in the explanation show as code.  Keys starting with "." are member functions (v.push_back).
+# Keys starting with "asm:" are assembly words.  Lines starting with # are ignored.
+
+# ---------- Printing and reading ----------
+std::cout | 1.2 | Prints text and numbers on the screen. Send things to it with `<<`, like `std::cout << "Hi";`
+std::cin | 1.6 | Reads what the user types on the keyboard into a variable, using `>>`.
+std::cerr | 7.4 | Prints error or debug messages. Shows up straight away, so it's great for finding bugs.
+std::endl | 1.2 | Ends the line (like `'\n'`) and also forces the text out right away. `'\n'` is usually faster.
+std::getline | 2.6 | Reads a whole line of text, spaces included, into a `std::string`.
+std::ws | 2.6 | Skips leftover spaces and new lines before reading. Used with `std::getline`.
+std::boolalpha | 2.4 | Makes `true` and `false` print as words instead of `1` and `0`.
+std::setprecision | 2.3 | Sets how many digits a decimal number prints with. Needs `#include <iomanip>`.
+std::setw | R.1 | Pads the next printed value to a set width. Needs `#include <iomanip>`.
+std::fixed | R.1 | Prints decimals with a fixed number of digits after the point.
+std::ostream | 12.1 | The type of an output stream, like `std::cout` or a file you write to.
+std::ifstream | 11.5 | Reads from a file, just like `std::cin` reads from the keyboard.
+std::ofstream | 11.5 | Writes to a file, just like `std::cout` writes to the screen.
+
+# ---------- Types ----------
+int | 2.2 | A whole number, like `42` or `-7`. No decimals. Usually from about -2.1 to +2.1 billion.
+double | 2.3 | A number with a decimal point, like `3.14`. The go-to type for decimals.
+float | 2.3 | A smaller, less exact decimal number. Write it with an `f`: `2.5f`. Prefer `double`.
+char | 2.5 | One single character, in single quotes: `'A'`, `'7'`, `'!'`.
+bool | 2.4 | A yes/no value: either `true` or `false`.
+void | 6.2 | "Nothing". A `void` function does a job but gives no value back.
+long | 2.2 | A bigger whole number type. `long long` holds numbers up to about 9 quintillion.
+unsigned | 2.2 | A whole number that can't be negative. Going below 0 wraps around to a huge number!
+short | 2.1 | A small whole number type (usually 2 bytes).
+auto | 8.2 | Lets C++ work out the type for you from the value you give it.
+std::string | 2.6 | Text: any number of characters, in double quotes. Needs `#include <string>`.
+std::vector | 8.1 | A list of values that can grow and shrink. `std::vector<int>` is a list of ints.
+std::array | 8.4 | A list with a fixed size that never changes, like `std::array<int, 7>`.
+std::map | 8.6 | Stores key → value pairs, like a dictionary. Look values up by their key.
+std::unordered_map | 8.6 | Like `std::map` (key → value), usually faster, but keys aren't kept in order.
+std::size_t | 8.2 | A whole number type for sizes and positions. It's what `.size()` gives you.
+size_t | 8.2 | A whole number type for sizes and positions. It's what `.size()` gives you.
+std::unique_ptr | 9.6 | A smart pointer with one owner. Frees its memory automatically.
+std::shared_ptr | 9.6 | A smart pointer that can have many owners. Freed when the last owner is gone.
+std::mt19937 | 5.6 | A random number engine. Make one, then use it with a distribution to roll numbers.
+std::random_device | 5.6 | Gives a truly random starting value (a seed) for a random engine.
+std::uniform_int_distribution | 5.6 | Turns random engine output into whole numbers in a range, like 1 to 6.
+std::exception | 11.4 | The base type of standard errors. `.what()` gives its message.
+std::invalid_argument | 11.4 | An error thrown when a value doesn't make sense, like `std::stoi("abc")`.
+std::out_of_range | 11.4 | An error thrown when a position is outside a list, like `v.at(99)`.
+std::runtime_error | 11.4 | A general error for problems that happen while the program runs.
+std::jthread | 12.6 | Runs a function at the same time as the rest of your program. Waits for it to finish automatically.
+std::thread | 12.6 | Runs a function at the same time as the rest of your program. You must call `.join()`.
+std::atomic | 12.6 | A variable that many threads can change safely at the same time.
+int8_t | 2.2 | A whole number that is exactly 8 bits.
+std::string_view | 2.6 | A read-only look at some text, without copying it.
+
+# ---------- Keywords ----------
+return | 6.2 | Ends the function and sends a value back to whoever called it.
+if | 4.1 | Runs the code in `{ }` only when the condition in `( )` is true.
+else | 4.2 | Runs when the `if` condition was false: "otherwise".
+switch | 4.3 | Jumps to the `case` that matches a value. Neat for many exact choices.
+case | 4.3 | One choice inside a `switch`: "if the value is this, start here".
+default | 4.3 | Inside a `switch`: runs when no `case` matched.
+break | 5.3 | Leaves the loop or `switch` right now.
+continue | 5.3 | Skips the rest of this loop trip and starts the next one.
+for | 5.2 | A loop with three parts: start; keep going while...; step. Great for counting.
+while | 5.1 | Repeats the code in `{ }` as long as the condition is true.
+do | 5.4 | Starts a `do { } while (...);` loop, which always runs at least once.
+const | 2.7 | Makes a value that can't be changed after it's made.
+constexpr | 2.7 | A constant whose value is known before the program even runs.
+true | 2.4 | The "yes" value of a `bool`.
+false | 2.4 | The "no" value of a `bool`.
+nullptr | 9.5 | A pointer that points at nothing. Always check for it before using a pointer.
+struct | 10.2 | Makes your own type that groups several values together.
+class | 10.3 | Makes your own type with data and functions. Members are private unless you say `public:`.
+public | 10.3 | Members after `public:` can be used by any code.
+private | 10.3 | Members after `private:` can only be used by the class's own functions.
+enum | 10.1 | A type with a fixed set of named options. Prefer `enum class`.
+namespace | 1.2 | A named group of names, like `std`, so names from different places don't clash.
+using | 1.2 | Gives a type a short name (`using Board = ...`) or brings names in from a namespace.
+template | 11.1 | Writes code once that works with many types. `T` stands for "some type".
+typename | 11.1 | In a template: says that `T` is a type.
+virtual | 11.3 | Lets a child class replace this function with its own version.
+override | 11.3 | Marks a function that replaces a parent's virtual function. The compiler checks you got it right.
+new | 9.6 | Asks for memory while the program runs. Prefer `std::make_unique` instead.
+delete | 9.6 | Gives back memory from `new`. Easy to forget — that's why smart pointers exist.
+try | 11.4 | Code that might throw an error goes inside `try { }`.
+catch | 11.4 | Handles an error thrown inside the matching `try`.
+throw | 11.4 | Reports an error by throwing an exception. Jumps to the nearest matching `catch`.
+static_cast | 2.8 | Changes a value to another type on purpose, like `static_cast<double>(x)`.
+sizeof | 2.1 | Tells you how many bytes a type or variable uses.
+operator | 12.1 | Used to define what an operator like `+` or `<<` does for your own type.
+this | 10.3 | Inside a member function: a pointer to the object the function was called on.
+main | 1.1 | The starting point of every C++ program. It runs first.
+
+# ---------- Operators ----------
+<< | 1.2 | With `std::cout`: send this to the screen. (On numbers it can also shift bits left.)
+>> | 1.6 | With `std::cin`: read input into this variable. (On numbers it can also shift bits right.)
+:: | 1.2 | "Inside of". `std::cout` means `cout` from the `std` (standard library) group.
+== | 3.3 | Asks "are these equal?" Gives `true` or `false`. (Not the same as `=`!)
+!= | 3.3 | Asks "are these different?" Gives `true` or `false`.
+<= | 3.3 | Asks "is the left side less than or equal to the right?"
+>= | 3.3 | Asks "is the left side greater than or equal to the right?"
+&& | 3.4 | "And": true only when both sides are true.
+|| | 3.4 | "Or": true when at least one side is true.
+++ | 3.2 | Adds 1 to a variable.
+-- | 3.2 | Takes 1 away from a variable.
++= | 3.2 | Adds to a variable: `x += 5` means `x = x + 5`.
+-= | 3.2 | Subtracts from a variable: `x -= 5` means `x = x - 5`.
+*= | 3.2 | Multiplies a variable: `x *= 2` means `x = x * 2`.
+/= | 3.2 | Divides a variable: `x /= 2` means `x = x / 2`.
+%= | 3.2 | Keeps the remainder: `x %= 3` means `x = x % 3`.
+% | 3.1 | The remainder after dividing. `7 % 2` is `1`.
+-> | 12.4 | Reaches a member through a pointer or iterator: `p->name` is the same as `(*p).name`.
+& | 9.2 | In a type (`int& r`): a reference. Before a variable (`&x`): "the address of x".
+
+# ---------- Preprocessor and headers ----------
+#include | 0.6 | Loads a file of ready-made tools into your program, before compiling.
+#pragma | 6.7 | `#pragma once` stops a header file from being included twice.
+<iostream> | 1.2 | The header for printing and reading: `std::cout`, `std::cin`.
+<string> | 2.6 | The header for `std::string` (text).
+<vector> | 8.1 | The header for `std::vector` (lists that grow).
+<array> | 8.4 | The header for `std::array` (fixed-size lists).
+<map> | 8.6 | The header for `std::map` (key → value lookups).
+<algorithm> | 11.2 | The header for ready-made list tools like `std::sort` and `std::find`.
+<cmath> | 3.1 | The header for math tools like `std::sqrt` and `std::pow`.
+<random> | 5.6 | The header for random numbers.
+<memory> | 9.6 | The header for smart pointers like `std::make_unique`.
+<fstream> | 11.5 | The header for reading and writing files.
+<utility> | 12.2 | The header for `std::move` and `std::swap`.
+<iomanip> | 2.3 | The header for print formatting like `std::setprecision`.
+<cctype> | 8.5 | The header for character tools like `std::toupper` and `std::isalpha`.
+<stdexcept> | 11.4 | The header for standard errors like `std::invalid_argument`.
+<thread> | 12.6 | The header for threads.
+<atomic> | 12.6 | The header for `std::atomic`.
+<numeric> | R.4 | The header for `std::accumulate` (adding up a list).
+<unordered_map> | 8.6 | The header for `std::unordered_map`.
+
+# ---------- Standard library functions ----------
+std::sort | 11.2 | Sorts a list, smallest first: `std::sort(v.begin(), v.end())`.
+std::reverse | 11.2 | Flips a list (or string) back to front.
+std::find | 11.2 | Finds the first matching item. Gives `end()` if it isn't there.
+std::find_if | 12.3 | Finds the first item that passes a test (often a lambda).
+std::count | 11.2 | Counts how many times a value appears.
+std::count_if | 11.2 | Counts how many items pass a test.
+std::max | R.4 | The bigger of two values.
+std::min | R.4 | The smaller of two values.
+std::max_element | 11.2 | Finds the biggest item in a list. Put `*` in front to get its value.
+std::min_element | R.4 | Finds the smallest item in a list. Put `*` in front to get its value.
+std::swap | 9.3 | Swaps the values of two variables.
+std::move | 12.2 | Lets an object's insides be handed over instead of copied. Don't use the old value afterwards.
+std::sqrt | 3.1 | The square root. `std::sqrt(81)` is `9`.
+std::pow | 3.1 | Power: `std::pow(2, 10)` is 2 to the power 10 = `1024`.
+std::abs | R.5 | Removes the minus sign: `std::abs(-7)` is `7`.
+std::round | R.5 | Rounds to the nearest whole number.
+std::stoi | 2.8 | Turns text into an `int`: `std::stoi("42")` is `42`.
+std::stod | 2.8 | Turns text into a `double`: `std::stod("2.5")` is `2.5`.
+std::to_string | 2.8 | Turns a number into text: `std::to_string(42)` is `"42"`.
+std::make_unique | 9.6 | Creates an object and gives you a `std::unique_ptr` that cleans it up automatically.
+std::make_shared | 9.6 | Creates an object and gives you a `std::shared_ptr`.
+std::toupper | 8.5 | Turns one character into uppercase: `'a'` → `'A'`.
+std::tolower | 8.5 | Turns one character into lowercase: `'A'` → `'a'`.
+std::isalpha | 8.5 | Is this character a letter?
+std::isdigit | R.2 | Is this character a digit 0–9?
+std::accumulate | R.4 | Adds up every item in a list.
+
+# ---------- Member functions (things after a dot) ----------
+.push_back | 8.1 | Adds an item to the end of the list.
+.pop_back | 8.3 | Removes the last item of the list.
+.size | 8.1 | How many items (or characters) there are.
+.length | 2.6 | How many characters are in the string.
+.empty | 8.3 | `true` if there's nothing in it.
+.clear | 8.3 | Removes everything.
+.at | 8.1 | Gets the item at a position, with a safety check: it stops with an error if the position is wrong.
+.begin | 8.3 | A marker at the first item. Used with algorithms and `insert`/`erase`.
+.end | 8.3 | A marker just *past* the last item. Means "the end" or "not found".
+.front | 8.3 | The first item.
+.back | 8.3 | The last item.
+.insert | 8.3 | Puts an item at a position.
+.erase | 8.3 | Removes an item (or part of a string).
+.substr | 8.5 | Part of a string: `.substr(start, count)`.
+.find | 8.5 | Where something is. For strings, gives `std::string::npos` when not found.
+.replace | 8.5 | Replaces part of a string with other text.
+.contains | 8.6 | `true` if a map has this key (C++20).
+.what | 11.4 | The message inside an error (exception).
+.join | 12.6 | Waits for a thread to finish.
+.resize | R.3 | Changes how many items a vector has.
+
+# ---------- Assembly (x86-64) ----------
+asm:mov | 13.3 | Copy: `mov a, b` means `a = b`.
+asm:lea | 13.3 | "Load effective address": works out `[x + y]` without touching memory. Compilers use it for quick math.
+asm:add | 13.3 | Add: `add a, b` means `a += b`.
+asm:sub | 13.3 | Subtract: `sub a, b` means `a -= b`.
+asm:imul | 13.3 | Multiply (signed): `imul a, b` means `a *= b`.
+asm:and | P.4 | Bitwise AND. `and eax, 1` keeps only the lowest bit.
+asm:cmp | 13.5 | Compares two values (like `a - b`, but only sets flags). A jump usually follows.
+asm:test | 13.5 | Checks a value against itself, e.g. "is it zero? is it negative?". A jump or `cmov` follows.
+asm:jmp | 13.5 | Always jump to a label. Like `goto`.
+asm:je | 13.5 | Jump if equal.
+asm:jne | 13.5 | Jump if not equal. A jump backwards with `jne` is usually a loop.
+asm:jle | 13.5 | Jump if less than or equal.
+asm:jl | 13.5 | Jump if less than.
+asm:jg | 13.5 | Jump if greater than.
+asm:jge | 13.5 | Jump if greater than or equal.
+asm:jns | 13.5 | Jump if not negative (the sign flag is not set).
+asm:cmovns | 13.5 | Copy only if the last test was not negative. An `if` with no jump!
+asm:cmovge | P.4 | Copy only if the last compare was "greater or equal".
+asm:call | 13.4 | Calls a function. It comes back when that function does `ret`.
+asm:ret | 13.4 | Returns from the function. The answer is in `eax` / `rax`.
+asm:push | 13.4 | Puts a value on top of the stack (to save it for later).
+asm:pop | 13.4 | Takes the top value off the stack (puts a saved value back).
+asm:movsx | P.4 | Copies a smaller value into a bigger register, keeping its sign.
+asm:nop | 13.8 | "No operation": does nothing. Used to blank out instructions when patching.
+asm:eax | 13.3 | The 32-bit part of `rax`. Holds the return value of a function.
+asm:rax | 13.3 | General register. Holds a function's return value.
+asm:edi | 13.3 | The 32-bit part of `rdi`. Holds the 1st argument on Linux/Mac.
+asm:rdi | 13.3 | Holds the 1st argument on Linux/Mac (a pointer, or 64-bit value).
+asm:esi | 13.3 | The 32-bit part of `rsi`. Holds the 2nd argument on Linux/Mac.
+asm:rsi | 13.3 | Holds the 2nd argument on Linux/Mac.
+asm:edx | 13.3 | The 32-bit part of `rdx`. 3rd argument on Linux/Mac; also a general helper.
+asm:rdx | 13.3 | 3rd argument on Linux/Mac; also a general helper register.
+asm:ecx | 13.3 | The 32-bit part of `rcx`.
+asm:rcx | 13.3 | 4th argument on Linux/Mac, 1st on Windows.
+asm:ebx | 13.4 | The 32-bit part of `rbx`. A "saved" register — functions must restore it.
+asm:rbx | 13.4 | A "saved" register: a function that uses it must put it back (push/pop).
+asm:ebp | 13.4 | The 32-bit part of `rbp`.
+asm:rbp | 13.4 | Base pointer: often marks this function's area of the stack (its frame).
+asm:rsp | 13.4 | Stack pointer: the top of the stack.
+asm:DWORD | 13.3 | 4 bytes (32 bits) — the size of an `int`.
+asm:QWORD | 13.3 | 8 bytes (64 bits) — the size of a pointer.
+asm:PTR | 13.3 | Part of `DWORD PTR [...]`: "the memory at this address".
+std::string::npos | 8.5 | What `.find` gives back when it finds nothing. Means "no position".
+
+# ---------- Common snippets in the text ----------
+std:: | 1.2 | Short for "standard". Things starting with `std::` come from the standard library, the toolbox that comes with C++.
+cout | 1.2 | The short name for `std::cout`, the tool that prints to the screen. It only works without `std::` after `using namespace std;`.
+using namespace std; | 1.2 | Lets you skip writing `std::`. Handy for tiny programs, but this guide keeps `std::` so it's clear where things come from.
+\n | 1.2 | A "new line" character. Printing it moves to the start of the next line.
+'\n' | 1.2 | A single new-line character. Print it to end the line, like pressing Enter.
+"\n" | 1.2 | Text that holds just a new line. Works like `'\n'`.
+// | 1.3 | Starts a comment. Everything after it on that line is a note for humans; the compiler skips it.
+else if | 4.2 | "Otherwise, if…". Checks another condition when the one before was false.
+do-while | 5.4 | A loop that runs its body first and checks the condition after, so it always runs at least once.
+enum class | 10.1 | Makes your own type with a fixed set of named options, like `Color::red`.
+long long | 2.2 | A whole-number type for really big numbers (up to about 9 quintillion).
+const& | 9.3 | "Pass by const reference": the function uses the original without copying it, and promises not to change it.
+int& | 9.2 | A reference to an `int`: another name for an existing `int` box.
+int* | 9.4 | A pointer to an `int`: a variable that holds the address of an `int`.
+&x | 9.1 | "The address of x": where `x` lives in memory.
+*p | 9.4 | "The thing p points at". Follows the address stored in pointer `p`.
+++x | 3.2 | Adds 1 to `x`. Same as `x = x + 1`.
+++i | 3.2 | Adds 1 to `i`. You'll see it a lot at the end of `for` loops.
+template <typename T> | 11.1 | "The next function or class works for any type, called T." The compiler fills in the real type for you.
+[&] | 12.3 | A lambda capture: the lambda can use every outside variable it needs, by reference (not copies).
+[=] | 12.3 | A lambda capture: the lambda gets copies of every outside variable it uses.
+std::mutex | 12.6 | A lock. Only one thread can hold it at a time, so two threads don't change the same data at once.
+.cpp | 0.4 | The file ending for C++ source code, the code you write.
+.h | 6.7 | A header file. It holds declarations so other `.cpp` files can use your functions.
+-Wall | 0.5 | A compiler option that turns on lots of helpful warnings. Always worth using.
+-O0 | 13.2 | Compile with no optimizing. The assembly follows your code line by line, but is long and slow.
+-O1 | 13.2 | Compile with some optimizing. Shorter, faster assembly that is often easier to read.
+.text | 13.2 | The part of a program file that holds the machine code (the instructions).
+.rodata | 13.2 | "Read-only data": the part of a program file that holds fixed text and numbers.
+.rdata | 13.2 | Windows' name for the read-only data part of a program file (fixed text and numbers).
