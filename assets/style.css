@@ -579,3 +579,19 @@ code.has-tip:hover, code.has-tip:focus, strong.has-tip:hover, strong.has-tip:foc
 #sb-run:disabled { opacity: .7; cursor: wait; }
 .sb-note { font-size: 14px; color: var(--muted); }
 .sb-editor, #sb-out { font-variant-ligatures: none; }
+
+/* Sandbox error helper: red band on the bad line + a popup that points at it */
+.sb-band { position: absolute; pointer-events: none; background: rgba(209, 69, 59, .16); border-left: 3px solid #d1453b; }
+.tip-box.sb-pop { position: absolute; z-index: 5; max-width: min(400px, calc(100% - 16px)); border-color: #d1453b; animation: none; }
+.tip-box.sb-pop::after { border-color: #d1453b; }
+.sb-pop .tip-title { color: #e5534b; padding-right: 22px; }
+.sb-pop-x { position: absolute; top: 4px; right: 6px; border: 0; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; padding: 2px 6px; }
+.sb-pop-x:hover { color: var(--text); }
+.sb-fix { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.sb-fix .sb-apply { margin-left: 4px; cursor: pointer; font-family: var(--sans); }
+.sb-raw { margin-top: 8px; font: 12px/1.45 var(--mono); color: var(--muted); }
+.sb-pop code { display: inline; }
+.code-block:has(> #sb-code) { overflow: visible; }
+.code-block:has(> #sb-code) > .code-head { border-radius: var(--radius) var(--radius) 0 0; }
+.code-block:has(> #sb-code) > #sb-code { border-radius: 0 0 var(--radius) var(--radius); }
+.sb-fix code { font-family: var(--mono); font-size: .9em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }

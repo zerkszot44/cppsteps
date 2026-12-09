@@ -418,7 +418,7 @@
     code.value = code.defaultValue; save(); code.focus();
   });
   code.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { escaped = true; return; }
+    if (e.key === "Escape") { escaped = true; hideErr(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); go(); return; }
     if (e.key === "Tab" && !e.shiftKey && !escaped) {
       e.preventDefault();
@@ -429,23 +429,146 @@
   });
   run.addEventListener("click", go);
 
-  // GCC colours its messages with terminal codes; strip them and call "<source>" "line"
+  var ANSI = /\x1b\[[\d;]*[mK]/g;
+  // GCC colours its messages with terminal codes; strip them, call "<source>" "line", hide machine-only fix-it lines
   function clean(lines) {
-    return (lines || []).map(function (l) { return l.text.replace(/\x1b\[[\d;]*[mK]/g, "").replace(/^<source>:(\d+):(\d+):/, "line $1:$2:").replace(/^<source>: /, ""); }).join("\n");
+    return (lines || []).map(function (l) {
+      return l.text.replace(ANSI, "").replace(/^<source>:(\d+):(\d+):/, "line $1:$2:").replace(/^<source>: /, "").replace(/\/\S*\/include\/c\+\+\/[\d.]+\//g, "<C++ library>/");
+    }).filter(function (t) { return !/^fix-it:/.test(t); }).join("\n");
   }
+
+  /* ----- Help with the first error: plain words, a red line in the code, and a fix when GCC knows one ----- */
+  // First match wins, so more specific patterns come first. $1 is filled from the compiler message.
+  var HINTS = [
+    [/fixable by adding '(#include <\w+>)'/, "You're using a tool from a library that isn't loaded. Add <code>$1</code> at the top."],
+    [/expected ';'/, "A semicolon <code>;</code> is missing. Most lines in C++ end with one."],
+    [/expected '\}' at end of input/, "A closing <code>}</code> is missing. Every <code>{</code> needs a matching <code>}</code>."],
+    [/expected '\)'/, "A closing <code>)</code> is missing."],
+    [/missing terminating ["'] character/, "Some text is missing its closing quote. Text needs a quote at both ends, <code>\"like this\"</code>."],
+    [/'(\w+)' is not a member of 'std'/, "<code>std</code> has nothing called <code>$1</code>. Check the spelling, or a <code>#include</code> may be missing."],
+    [/'([^']+)' was not declared in this scope/, "C++ doesn't know the name <code>$1</code>. Check the spelling, create it before this line, or add <code>std::</code> in front."],
+    [/assignment of read-only variable '([^']+)'/, "<code>$1</code> is <code>const</code>, so it can't be changed."],
+    [/too few arguments/, "This function needs more values in its brackets."],
+    [/too many arguments/, "This function was given too many values in its brackets."],
+    [/no match for 'operator(<<|>>)'/, "<code>$1</code> doesn't know how to print or read this kind of value."],
+    [/narrowing conversion/, "This value doesn't fit the type without losing part of it, like putting <code>3.7</code> into an <code>int</code>."],
+    [/cannot convert|invalid conversion/, "This value is the wrong type for where you're putting it."],
+    [/redeclaration of|conflicting declaration/, "Two things have the same name here. Give one of them a different name."],
+    [/'(::)?main' must return 'int'/, "Write <code>int main()</code>, not <code>void main()</code>."],
+    [/expected primary-expression/, "Something is missing here, maybe a value next to an operator, or there's an extra symbol."],
+    [/expected unqualified-id|expected declaration/, "C++ didn't expect this here. Look for an extra <code>}</code> or a stray character."],
+  ];
+  function escH(t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function explain(msg) {
+    for (var i = 0; i < HINTS.length; i++) {
+      var m = msg.match(HINTS[i][0]);
+      if (m) return HINTS[i][1].replace(/\$(\d)/g, function (_, n) { return escH(m[n] || ""); });
+    }
+    return "Read what the compiler said in the Output box. It names what it expected to find.";
+  }
+  // The first error, its notes, and GCC's machine-readable fix-its (from -fdiagnostics-parseable-fixits)
+  function firstError(lines) {
+    var err = null;
+    (lines || []).some(function (l) {
+      if (l.tag) {
+        if (err) return l.tag.severity >= 2;   // the next warning/error starts; notes (severity 1) belong to this one
+        if (l.tag.severity === 3) err = { line: l.tag.line, col: l.tag.column, msg: l.tag.text.replace(/^error: /, ""), more: "", fixes: [] };
+        return false;
+      }
+      if (!err) return false;
+      var t = l.text.replace(ANSI, ""), f = t.match(/^fix-it:"<source>":\{(\d+):(\d+)-(\d+):(\d+)\}:"((?:\\.|[^"\\])*)"$/);
+      if (f) { try { err.fixes.push({ l1: +f[1], c1: +f[2], l2: +f[3], c2: +f[4], text: JSON.parse('"' + f[5] + '"') }); } catch (e) {} }
+      else err.more += " " + t;
+      return false;
+    });
+    return err;
+  }
+  // shortcut: columns are bytes, so a line with a tab or emoji before the error puts the marker a little off; fine for typed code
+  function offset(l, c) {
+    var ls = code.value.split("\n"), o = 0;
+    for (var i = 0; i < l - 1 && i < ls.length; i++) o += ls[i].length + 1;
+    return o + c - 1;
+  }
+  function fixText(fixes) {
+    return fixes.map(function (f) {
+      var old = code.value.slice(offset(f.l1, f.c1), offset(f.l2, f.c2));
+      if (!old) return "add <code>" + escH(f.text.trim() || f.text) + "</code>";
+      if (!f.text) return "remove <code>" + escH(old) + "</code>";
+      return "change <code>" + escH(old) + "</code> to <code>" + escH(f.text) + "</code>";
+    }).join(", then ");
+  }
+  var block = code.parentNode, band = document.createElement("div"), pop = document.createElement("div"), cur = null;
+  band.className = "sb-band"; pop.className = "tip-box sb-pop"; pop.setAttribute("role", "alert");
+  band.hidden = pop.hidden = true;
+  block.appendChild(band); block.appendChild(pop);
+  function hideErr() { cur = null; band.hidden = pop.hidden = true; }
+  function showErr(err) {
+    cur = err;
+    var fix = err.fixes.length ? fixText(err.fixes) : "";
+    pop.innerHTML = '<button class="sb-pop-x" type="button" aria-label="Close">×</button>' +
+      '<div class="tip-title">Line ' + err.line + ': something is wrong here</div>' +
+      '<div class="tip-body">' + explain(err.msg + err.more) + "</div>" +
+      (fix ? '<div class="sb-fix">💡 Try this: ' + fix + ' <button class="run-btn sb-apply" type="button">Fix it for me</button></div>' : "") +
+      '<div class="sb-raw">' + escH(err.msg) + "</div>";
+    var lh = parseFloat(getComputedStyle(code).lineHeight);
+    var top = (err.line - 1) * lh;
+    if (top < code.scrollTop || top + lh > code.scrollTop + code.clientHeight) code.scrollTop = Math.max(0, top - code.clientHeight / 3);
+    place();
+    pop.scrollIntoView({ block: "nearest" });
+  }
+  function place() {
+    if (!cur) return;
+    var cs = getComputedStyle(code), lh = parseFloat(cs.lineHeight);
+    var ctx = document.createElement("canvas").getContext("2d");
+    ctx.font = cs.fontSize + " " + cs.fontFamily;
+    var cw = ctx.measureText("0").width;
+    var y = code.offsetTop + parseFloat(cs.paddingTop) + (cur.line - 1) * lh - code.scrollTop;
+    var x = code.offsetLeft + parseFloat(cs.paddingLeft) + (cur.col - 1) * cw - code.scrollLeft;
+    var visible = y >= code.offsetTop - 1 && y + lh <= code.offsetTop + code.clientHeight + 1;
+    band.hidden = pop.hidden = !visible;
+    if (!visible) return;
+    band.style.top = y + "px"; band.style.left = code.offsetLeft + "px"; band.style.width = code.clientWidth + "px"; band.style.height = lh + "px";
+    var w = pop.offsetWidth, h = pop.offsetHeight, left = Math.max(8, Math.min(x - 24, block.clientWidth - w - 8));
+    var below = y + lh + 10 + h <= code.offsetTop + code.offsetHeight;
+    pop.classList.toggle("below", below);
+    pop.style.left = left + "px";
+    pop.style.top = (below ? y + lh + 10 : y - h - 10) + "px";
+    pop.style.setProperty("--arrow-x", Math.max(12, Math.min(x - left + cw / 2, w - 12)) + "px");
+  }
+  pop.addEventListener("click", function (e) {
+    if (e.target.closest(".sb-pop-x")) { hideErr(); code.focus(); return; }
+    if (!e.target.closest(".sb-apply") || !cur) return;
+    // apply from the end backwards so earlier offsets stay right
+    cur.fixes.slice().sort(function (a, b) { return offset(b.l1, b.c1) - offset(a.l1, a.c1); }).forEach(function (f) {
+      code.setRangeText(f.text, offset(f.l1, f.c1), offset(f.l2, f.c2), "end");
+    });
+    save(); hideErr(); go();
+  });
+  code.addEventListener("input", hideErr);
+  code.addEventListener("scroll", place);
+  window.addEventListener("resize", place);
   function go() {
     if (run.disabled) return;
-    run.disabled = true; run.textContent = "Running…"; out.textContent = "Compiling and running your program…";
+    run.disabled = true; run.textContent = "Running…"; out.textContent = "Compiling and running your program…"; hideErr();
     fetch("https://godbolt.org/api/compiler/g142/compile", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ source: code.value, options: { userArguments: "-std=c++20 -Wall", executeParameters: { stdin: input.value }, compilerOptions: { executorRequest: true }, filters: { execute: true } } })
+      body: JSON.stringify({ source: code.value, options: { userArguments: "-std=c++20 -Wall -fdiagnostics-parseable-fixits -fdiagnostics-column-unit=byte", executeParameters: { stdin: input.value }, compilerOptions: { executorRequest: true }, filters: { execute: true } } })
     }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (j) {
       var b = j.buildResult || {}, msgs = clean(b.stderr);
-      if (b.code !== 0) { out.textContent = "❌ Your code didn't compile. Fix the first error and try again:\n\n" + msgs; return; }
+      if (b.code !== 0) {
+        var err = firstError(b.stderr), help = "";
+        if (err) {
+          var d = document.createElement("div"); d.innerHTML = explain(err.msg + err.more);
+          help = "Line " + err.line + ": " + d.textContent + "\n(The red line in your code shows where.)\n\n";
+          showErr(err);
+        }
+        out.textContent = "❌ Your code didn't compile.\n\n" + help + "What the compiler said:\n" + msgs;
+        return;
+      }
       var text = clean(j.stdout) + (j.stderr && j.stderr.length ? "\n" + clean(j.stderr) : "");
       if (j.timedOut) text += "\n\n⏱ Stopped: it took too long. Is there a loop that never ends?";
       else if (j.code !== 0) text += "\n\n(Program ended with code " + j.code + ". 0 means everything went fine.)";
