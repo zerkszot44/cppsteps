@@ -437,6 +437,7 @@ function layout({ title, root, active, body, bodyAttrs = "", description = TAGLI
       <a href="${root}index.html"${active === "home" ? ' class="active"' : ""}>Lessons</a>
       <a href="${root}site-index.html"${active === "index" ? ' class="active"' : ""}>Site index</a>
       <a href="${root}${bySlug.has("cheat-sheet") ? "lessons/cheat-sheet.html" : "index.html"}"${active === "cheat" ? ' class="active"' : ""}>Cheat sheet</a>
+      <a href="${root}sandbox.html"${active === "sandbox" ? ' class="active"' : ""}>Sandbox</a>
       <a href="${root}glossary.html"${active === "glossary" ? ' class="active"' : ""}>Glossary</a>
       <a href="${root}resources.html"${active === "resources" ? ' class="active"' : ""}>Resources</a>
       <a href="${root}about.html"${active === "about" ? ' class="active"' : ""}>About</a>
@@ -448,7 +449,7 @@ function layout({ title, root, active, body, bodyAttrs = "", description = TAGLI
   </div>
 </header>
 ${body}
-<footer class="site-footer"><div class="footer-inner"><span>${SITE_NAME} — ${TAGLINE}. Read one box at a time. No rush.</span><span>${written.length} lessons · <a href="${root}site-index.html">All lessons</a> · <a href="${root}resources.html">Resources</a> · <a href="${root}certificate.html">Certificate</a> · <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></span></div></footer>
+<footer class="site-footer"><div class="footer-inner"><span>${SITE_NAME} — ${TAGLINE}. Read one box at a time. No rush.</span><span>${written.length} lessons · <a href="${root}site-index.html">All lessons</a> · <a href="${root}sandbox.html">Sandbox</a> · <a href="${root}resources.html">Resources</a> · <a href="${root}certificate.html">Certificate</a> · <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></span></div></footer>
 <button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
 <script src="${root}assets/search-index.js"></script>
 <script src="${root}assets/tips.js"></script>
@@ -632,6 +633,39 @@ function resourcesPage() {
 </div></main>`;
   return layout({ title: `Resources | ${SITE_NAME}`, root: "", active: "resources", body });
 }
+const SANDBOX_START = `#include <iostream>
+#include <string>
+
+int main()
+{
+    std::string name {};
+    std::cout << "What's your name? ";
+    std::cin >> name;
+    std::cout << "Hi, " << name << "!\\n";
+    return 0;
+}
+`;
+function sandboxPage() {
+  const body = `<main id="main" class="page"><div class="narrow">
+  <h1>Sandbox</h1>
+  <p>Write any C++ here and press <b>Run</b> (or <kbd>Ctrl</kbd> + <kbd>Enter</kbd>). Your code is saved in this browser, so it's still here next time.</p>
+  <div class="code-block">
+    <div class="code-head"><label for="sb-code">main.cpp</label><span class="code-tools"><button id="sb-reset" class="copy-btn" type="button">Start over</button><button id="sb-run" class="run-btn" type="button">▶ Run</button></span></div>
+    <textarea id="sb-code" class="sb-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sb-keys">${esc(SANDBOX_START)}</textarea>
+  </div>
+  <p id="sb-keys" class="sb-note">Tab adds spaces. To leave the editor with the keyboard, press Esc, then Tab.</p>
+  <div class="code-block">
+    <div class="code-head"><label for="sb-input">Input (what you would type when the program asks)</label></div>
+    <textarea id="sb-input" class="sb-editor sb-input" spellcheck="false">Sam</textarea>
+  </div>
+  <div class="code-block output">
+    <div class="code-head"><span>Output</span></div>
+    <pre id="sb-out" aria-live="polite">Press Run to see what your program prints.</pre>
+  </div>
+  <p class="sb-note">Your code runs on <a href="https://godbolt.org/" target="_blank" rel="noopener">Compiler Explorer</a>'s free servers (GCC 14.2, C++20), so you need to be online. Don't put passwords or secrets in your code.</p>
+</div></main>`;
+  return layout({ title: `Sandbox | ${SITE_NAME}`, root: "", active: "sandbox", body });
+}
 function certificatePage() {
   const body = `<main id="main" class="page"><div class="narrow">
   <h1 class="no-print">Your certificate</h1>
@@ -690,6 +724,7 @@ fs.writeFileSync(path.join(OUT, "site-index.html"), siteIndexPage());
 fs.writeFileSync(path.join(OUT, "about.html"), aboutPage());
 fs.writeFileSync(path.join(OUT, "glossary.html"), glossaryPage());
 fs.writeFileSync(path.join(OUT, "resources.html"), resourcesPage());
+fs.writeFileSync(path.join(OUT, "sandbox.html"), sandboxPage());
 fs.writeFileSync(path.join(OUT, "certificate.html"), certificatePage());
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
 {

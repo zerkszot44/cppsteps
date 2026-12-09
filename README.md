@@ -10,6 +10,7 @@ A free, friendly guide to C++ for people who have never coded before. Short line
 - **Reverse engineering basics** (chapter 13): read x86-64 assembly, see how `if`s, loops, structs and virtual functions look once compiled, use Ghidra and a debugger, and build and crack your own crackme. It only works on your own programs and legal practice targets. Every assembly listing is real GCC output
 - **Practice problems** with ⭐ difficulty levels, hints and answers, plus assembly puzzles
 - **Hover to explain.** Hover over (or tap) `std::cout`, a keyword, an operator, an assembly instruction or a new word, and a little box pops up saying what it means, with a link to the lesson that teaches it
+- **Sandbox** page: write your own C++, type input, press Run and see the output or the compiler's errors, right on the site
 - **One idea per box.** Each lesson is split into small boxes you read one at a time
 - **▶ Run** button on every full program, and **🔍 See assembly** on reverse-engineering examples. Both open Compiler Explorer in your browser
 - **Quizzes** at the end of every chapter: instant-feedback multiple choice plus "show answer" exercises

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox | CppSteps</title>
+<meta name="description" content="C++ made easy for beginners">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f6e78'/><text x='16' y='22' font-size='14' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'>C++</text></svg>">
+<script>try{var t=JSON.parse(localStorage.getItem("cs-theme"));if(t)document.documentElement.setAttribute("data-theme",t);var s=JSON.parse(localStorage.getItem("cs-scale"));if(s)document.documentElement.style.setProperty("--scale",s)}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="" >
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Open lesson menu">&#9776;</button>
+    <a class="brand" href="index.html"><span class="brand-mark">C++</span><span>CppSteps<small>C++ made easy for beginners</small></span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Lessons</a>
+      <a href="site-index.html">Site index</a>
+      <a href="lessons/cheat-sheet.html">Cheat sheet</a>
+      <a href="sandbox.html" class="active">Sandbox</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="resources.html">Resources</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="search" type="search" placeholder="Search lessons  ( / )" autocomplete="off" aria-label="Search lessons"><div id="search-results" class="search-results" role="listbox"></div></div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">&#9728;</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="page"><div class="narrow">
+  <h1>Sandbox</h1>
+  <p>Write any C++ here and press <b>Run</b> (or <kbd>Ctrl</kbd> + <kbd>Enter</kbd>). Your code is saved in this browser, so it's still here next time.</p>
+  <div class="code-block">
+    <div class="code-head"><label for="sb-code">main.cpp</label><span class="code-tools"><button id="sb-reset" class="copy-btn" type="button">Start over</button><button id="sb-run" class="run-btn" type="button">▶ Run</button></span></div>
+    <textarea id="sb-code" class="sb-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sb-keys">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main()
+{
+    std::string name {};
+    std::cout &lt;&lt; "What's your name? ";
+    std::cin &gt;&gt; name;
+    std::cout &lt;&lt; "Hi, " &lt;&lt; name &lt;&lt; "!\n";
+    return 0;
+}
+</textarea>
+  </div>
+  <p id="sb-keys" class="sb-note">Tab adds spaces. To leave the editor with the keyboard, press Esc, then Tab.</p>
+  <div class="code-block">
+    <div class="code-head"><label for="sb-input">Input (what you would type when the program asks)</label></div>
+    <textarea id="sb-input" class="sb-editor sb-input" spellcheck="false">Sam</textarea>
+  </div>
+  <div class="code-block output">
+    <div class="code-head"><span>Output</span></div>
+    <pre id="sb-out" aria-live="polite">Press Run to see what your program prints.</pre>
+  </div>
+  <p class="sb-note">Your code runs on <a href="https://godbolt.org/" target="_blank" rel="noopener">Compiler Explorer</a>'s free servers (GCC 14.2, C++20), so you need to be online. Don't put passwords or secrets in your code.</p>
+</div></main>
+<footer class="site-footer"><div class="footer-inner"><span>CppSteps — C++ made easy for beginners. Read one box at a time. No rush.</span><span>112 lessons · <a href="site-index.html">All lessons</a> · <a href="sandbox.html">Sandbox</a> · <a href="resources.html">Resources</a> · <a href="certificate.html">Certificate</a> · <a href="#" onclick="window.scrollTo({top:0});return false">Back to top ↑</a></span></div></footer>
+<button class="icon-btn to-top" type="button" aria-label="Back to top">↑</button>
+<script src="assets/search-index.js"></script>
+<script src="assets/tips.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

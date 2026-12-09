@@ -396,3 +396,57 @@
   window.addEventListener("scroll", function () { if (current) { if (touch) place(current); else hide(true); } }, { passive: true });
   window.addEventListener("resize", function () { if (current) place(current); });
 })();
+
+/* ---------- Sandbox: run your own code on Compiler Explorer ---------- */
+(function () {
+  "use strict";
+  var code = document.getElementById("sb-code");
+  if (!code) return;
+  var input = document.getElementById("sb-input"), out = document.getElementById("sb-out"), run = document.getElementById("sb-run");
+  var KEY = "cs-sandbox", escaped = false;
+  try { var saved = localStorage.getItem(KEY); if (saved) code.value = saved; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, code.value); } catch (e) {} }
+  code.addEventListener("input", save);
+  document.getElementById("sb-reset").addEventListener("click", function () {
+    if (code.value !== code.defaultValue && !confirm("Throw away your code and start over?")) return;
+    code.value = code.defaultValue; save(); code.focus();
+  });
+  code.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { escaped = true; return; }
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); go(); return; }
+    if (e.key === "Tab" && !e.shiftKey && !escaped) {
+      e.preventDefault();
+      // execCommand keeps Ctrl+Z working; the fallback is for browsers that dropped it
+      if (!document.execCommand("insertText", false, "    ")) code.setRangeText("    ", code.selectionStart, code.selectionEnd, "end");
+    }
+    escaped = false;
+  });
+  run.addEventListener("click", go);
+
+  // GCC colours its messages with terminal codes; strip them and call "<source>" "line"
+  function clean(lines) {
+    return (lines || []).map(function (l) { return l.text.replace(/\x1b\[[\d;]*[mK]/g, "").replace(/^<source>:(\d+):(\d+):/, "line $1:$2:").replace(/^<source>: /, ""); }).join("\n");
+  }
+  function go() {
+    if (run.disabled) return;
+    run.disabled = true; run.textContent = "Running…"; out.textContent = "Compiling and running your program…";
+    fetch("https://godbolt.org/api/compiler/g142/compile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ source: code.value, options: { userArguments: "-std=c++20 -Wall", executeParameters: { stdin: input.value }, compilerOptions: { executorRequest: true }, filters: { execute: true } } })
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (j) {
+      var b = j.buildResult || {}, msgs = clean(b.stderr);
+      if (b.code !== 0) { out.textContent = "❌ Your code didn't compile. Fix the first error and try again:\n\n" + msgs; return; }
+      var text = clean(j.stdout) + (j.stderr && j.stderr.length ? "\n" + clean(j.stderr) : "");
+      if (j.timedOut) text += "\n\n⏱ Stopped: it took too long. Is there a loop that never ends?";
+      else if (j.code !== 0) text += "\n\n(Program ended with code " + j.code + ". 0 means everything went fine.)";
+      if (msgs) text += "\n\n⚠️ Warnings (it still ran, but take a look):\n" + msgs;
+      out.textContent = text.replace(/^\n+/, "") || "(Your program ran but printed nothing.)";
+    }).catch(function () {
+      out.textContent = "Couldn't reach the online compiler. Check your internet connection and try again.";
+    }).then(function () { run.disabled = false; run.textContent = "▶ Run"; });
+  }
+})();
