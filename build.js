@@ -237,7 +237,8 @@ function codeBlock(src, info) {
   const showAsm = lang === "cpp" && (flags.includes("asm") || flags.includes("asm0"));
   const asmBtn = showAsm ? `<a class="run-btn asm-btn" href="${asmUrl(src, flags.includes("asm0") ? "-O0" : "-O1")}" target="_blank" rel="noopener" title="Open in Compiler Explorer and see the assembly the compiler makes">🔍 See assembly</a>` : "";
   const runBtn = runnable ? `<a class="run-btn" href="${runUrl(src)}" target="_blank" rel="noopener" title="Open this program in Compiler Explorer and run it">▶ Run</a>` : "";
-  const tools = isOut ? "" : `<span class="code-tools">${asmBtn}${runBtn}<button class="copy-btn" type="button">Copy</button></span>`;
+  const tryBtn = runnable ? `<button class="copy-btn try-btn" type="button" title="Open this program in the sandbox, where you can change it and run it">✎ Try it</button>` : "";
+  const tools = isOut ? "" : `<span class="code-tools">${asmBtn}${tryBtn}${runBtn}<button class="copy-btn js-copy" type="button">Copy</button></span>`;
   const body = isAsm ? asmLines(src.replace(/\n+$/, "")) : codeLines(src.replace(/\n+$/, ""), lang === "cpp");
   return `<div class="${cls}${isAsm ? " asm" : ""}"><div class="code-head"><span>${esc(label)}</span>${tools}</div>` +
     `<pre><code>${body}</code></pre></div>`;

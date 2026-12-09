@@ -44,7 +44,7 @@
   $$(".js-calm").forEach(function (b) { b.addEventListener("click", function () { calm = !calm; store.set("calm", calm); applyCalm(); }); });
 
   /* ---------- Copy buttons ---------- */
-  $$(".copy-btn").forEach(function (btn) {
+  $$(".js-copy").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var code = btn.closest(".code-block").querySelector("code");
       var text = $$(".ln", code).map(function (l) { return l.textContent; }).join("\n");
@@ -404,7 +404,13 @@
   if (!code) return;
   var input = document.getElementById("sb-input"), out = document.getElementById("sb-out"), run = document.getElementById("sb-run");
   var KEY = "cs-sandbox", escaped = false;
-  try { var saved = localStorage.getItem(KEY); if (saved) code.value = saved; } catch (e) {}
+  try {
+    var saved = localStorage.getItem(KEY), tried = sessionStorage.getItem("cs-try");
+    if (saved) code.value = saved;
+    sessionStorage.removeItem("cs-try");
+    // a lesson's "Try it" button sent a program; don't silently throw away the user's own work
+    if (tried && (!saved || saved === code.defaultValue || saved === tried || confirm("Replace the code in your sandbox with the program from the lesson?"))) { code.value = tried; localStorage.setItem(KEY, tried); input.value = ""; }
+  } catch (e) {}
   function save() { try { localStorage.setItem(KEY, code.value); } catch (e) {} }
   code.addEventListener("input", save);
   document.getElementById("sb-reset").addEventListener("click", function () {
@@ -450,3 +456,15 @@
     }).then(function () { run.disabled = false; run.textContent = "▶ Run"; });
   }
 })();
+
+/* ---------- "Try it": open a lesson program in the sandbox ---------- */
+document.addEventListener("click", function (e) {
+  var btn = e.target.closest && e.target.closest(".try-btn");
+  if (!btn) return;
+  // the Run link already holds the full program (with any auto-added #includes) as base64 JSON
+  var href = btn.closest(".code-block").querySelector("a.run-btn:not(.asm-btn)").href;
+  var b64 = decodeURIComponent(href.split("/clientstate/")[1]);
+  var json = new TextDecoder().decode(Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }));
+  try { sessionStorage.setItem("cs-try", JSON.parse(json).sessions[0].source); } catch (err) {}
+  location.href = (document.body.getAttribute("data-root") || "") + "sandbox.html";
+});
